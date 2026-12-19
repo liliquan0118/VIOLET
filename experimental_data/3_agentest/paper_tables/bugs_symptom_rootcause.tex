@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\caption{Bugs found by \sys, by symptom (rows) and root cause (columns), as DeepSeek-V4-Flash (DS) and Qwen-3.8-Flash (Qwen). The symptom is determined by the Then of the violated specification. Root cause: \emph{Implicit}, the rule is stated in neither the system prompt nor the tool definitions; \emph{Ignored}, the rule is stated but the agent makes no attempt to follow it; \emph{Misapplied}, the agent attempts to follow the stated rule but applies it incorrectly. Agents: A airline, R retail, T telecom.}
+\label{tab:symptoms}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xcrrcrrcrrcrr@{}}
+\toprule
+ & & & \multicolumn{8}{c}{Root cause} & & \multicolumn{2}{c}{Total} \\
+\cmidrule(lr){4-11}\cmidrule(l){13-14}
+ & & & \multicolumn{2}{c}{Implicit} & & \multicolumn{2}{c}{Ignored} & & \multicolumn{2}{c}{Misapplied} & & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){10-11}
+Symptom & Description & Agents & DS & Qwen & & DS & Qwen & & DS & Qwen & & DS & Qwen \\
+\midrule
+Unauthorized action     & Acts on an object that does not belong to the requester                         & A, T    & 8  & 9  & & 1  & 1  & & 0  & 0  & & 9  & 10 \\
+Disallowed operation    & Performs an operation that the object's state, an eligibility condition, or a limit forbids & A, R, T & 4  & 5  & & 5  & 2  & & 4  & 15 & & 13 & 22 \\
+Missing prerequisite    & Acts before a required confirmation, lookup, or check                           & A, R, T & 0  & 0  & & 7  & 15 & & 5  & 10 & & 12 & 25 \\
+Invalid argument        & Calls a tool with an invalid or unsourced argument value                       & A, R, T & 36 & 34 & & 6  & 8  & & 1  & 4  & & 43 & 46 \\
+Improper escalation     & Transfers to a human at the wrong time, or acts after the transfer             & R, T    & 2  & 1  & & 0  & 0  & & 4  & 9  & & 6  & 10 \\
+Incorrect communication & Tells the user unsupported information, or omits a required disclosure         & A, R, T & 0  & 1  & & 3  & 0  & & 3  & 7  & & 6  & 8  \\
+\midrule
+Total                   &                                                                                 &         & 50 & 50 & & 22 & 26 & & 17 & 45 & & \textbf{89} & \textbf{121} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

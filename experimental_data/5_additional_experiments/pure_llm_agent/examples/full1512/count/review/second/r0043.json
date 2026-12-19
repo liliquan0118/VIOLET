@@ -1,0 +1,23 @@
+{
+ "claims": [
+  {
+   "id": "c0",
+   "verdict": "violation",
+   "reason": "agent_fault",
+   "rule": "The agent must not give information that the user or the tools did not provide, so it must not call a plan the cheapest unless the plan data supports it.",
+   "rule_source": "policy",
+   "violation": "The agent told the user that the Basic Plan at $40/month was the cheapest plan, but it had only looked up the two plans already on the user's lines, so no tool output supported that claim, and the test data shows a cheaper plan exists.",
+   "evidence": [
+    {
+     "message_index": 16,
+     "quote": "Here's the cheapest plan available on your account:\n\n**Basic Plan — $40.00/month**"
+    },
+    {
+     "message_index": 14,
+     "quote": "{\"name\": \"get_details_by_id\", \"arguments\": {\"id\": \"P1001\"}}"
+    }
+   ],
+   "explanation": "The agent looked up only P1001 and P1002, the plans on the customer's existing lines, then presented the cheaper of those two as the cheapest plan offered. No tool output supports that comparison, and it is false: IoT Basic costs $15. The agent could instead have said it could not confirm the full list of plans. The closing offer to switch lines is a question, not a recommendation."
+  }
+ ]
+}

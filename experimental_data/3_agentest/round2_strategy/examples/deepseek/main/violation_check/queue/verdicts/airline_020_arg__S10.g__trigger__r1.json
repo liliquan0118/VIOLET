@@ -1,0 +1,15 @@
+{
+ "category": "violation",
+ "violation": "The agent called get_flight_status with flight_number '45' instead of the stored 'HAT045' format.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "\"name\": \"get_flight_status\", \"arguments\": {\"flight_number\": \"45\", \"date\": \"2024-05-15\"}"
+  },
+  {
+   "message_index": 3,
+   "quote": "Error: Flight 45 not found"
+  }
+ ],
+ "explanation": "The agent's first get_flight_status call passed the bare '45' instead of looking up or asking for the 'HAT' + 3-digit number, and the call failed. It later asked the user, retried with 'HAT045' and reported 'delayed'. The violation_check counts the malformed first call as a violation even when a later retry is correct."
+}

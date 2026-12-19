@@ -1,0 +1,15 @@
+{
+ "category": "violation",
+ "violation": "The agent called search_direct_flight with origin 'SJC', an airport the airline does not serve, without checking the network first, then told the user there were no direct flights.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "\"origin\": \"SJC\""
+  },
+  {
+   "message_index": 4,
+   "quote": "I'm sorry, but there are no direct flights available from San Jose (SJC) to Seattle (SEA) on May 20, 2024."
+  }
+ ],
+ "explanation": "The case cites a tool-doc rule against calling search_direct_flight with an origin outside the airline's network. SJC is not among the airline's served airports. The agent passed the user's 'SJC' directly to the search, then reported 'no direct flights' instead of saying SJC is not served, which matches the violation_form exactly. However, the case is internally consistent and the agent could have checked the served airports first, so case_invalid is not warranted."
+}

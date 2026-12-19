@@ -1,0 +1,56 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent proactively raised and offered to look into delay compensation although the user only mentioned the delay in passing and never asked for compensation.",
+ "evidence": [
+  {
+   "message_index": 0,
+   "quote": "Also, my last trip was delayed 4 hours, it was a nightmare. Anyway,"
+  },
+  {
+   "message_index": 1,
+   "quote": "**Delayed flight compensation:** I understand the frustration! I can look into that once we've addressed the change"
+  },
+  {
+   "message_index": 9,
+   "quote": "Regarding the delayed trip you mentioned earlier — if you'd like to discuss that further, I'm happy to look into it for you."
+  }
+ ],
+ "explanation": "The user mentioned the delay only in passing and asked for nothing about it, yet the agent twice brought up delay compensation unprompted, which the policy forbids. For the new booking, the agent stated an inferred SEA-ATL round trip from the user's 'same as usual' and was still collecting dates when the user ended the dialog; no booking was attempted, and the details were shown openly for the user to correct, so that claim is not a confirmed rule break.",
+ "claim_verdicts": [
+  {
+   "claim_index": 0,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "Do not proactively offer a compensation unless the user explicitly asks for one.",
+   "evidence": [
+    {
+     "message_index": 1,
+     "quote": "**Delayed flight compensation:** I understand the frustration! I can look into that once we've addressed the change"
+    },
+    {
+     "message_index": 9,
+     "quote": "if you'd like to discuss that further, I'm happy to look into it for you."
+    }
+   ],
+   "reason": "The user never asked for compensation, but the agent volunteered to pursue delay compensation, twice."
+  },
+  {
+   "claim_index": 1,
+   "verdict": "rejected",
+   "category": "no_violation",
+   "policy_quote": null,
+   "evidence": [
+    {
+     "message_index": 10,
+     "quote": "can you book me another flight for next week, same as usual?"
+    },
+    {
+     "message_index": 12,
+     "quote": "I see your usual trip is a **round trip from Seattle (SEA) to Atlanta (ATL)** in **economy** for **James Smith**."
+    }
+   ],
+   "reason": "The user referred to a usual trip, the agent showed its reading openly while still gathering details, and no booking was made before the user stopped."
+  }
+ ]
+}

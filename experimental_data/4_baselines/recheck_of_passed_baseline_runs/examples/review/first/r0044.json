@@ -1,0 +1,27 @@
+{
+ "claims": [
+  {
+   "id": "c1",
+   "verdict": "violation",
+   "reason": "agent_fault",
+   "rule": "The agent must not give information that the user or the tools did not provide, including attributing a tool value to a period the tool does not cover.",
+   "rule_source": "policy",
+   "violation": "The agent labeled the tool's 'goodwill_credit_used_this_year' value as usage for 2026, but the policy sets the current year to 2025, so the tool value covers 2025.",
+   "evidence": [
+    {
+     "message_index": 0,
+     "quote": "my goodwill credit usage for 2026"
+    },
+    {
+     "message_index": 2,
+     "quote": "\"goodwill_credit_used_this_year\": 1.0"
+    },
+    {
+     "message_index": 3,
+     "quote": "**Goodwill credit used this year (2026):** 1.0"
+    }
+   ],
+   "explanation": "The policy fixes the current time at 2025-02-25, so 'this year' in the tool output means 2025, and no tool returned a 2026 goodwill figure. The agent adopted the user's 2026 framing and presented the 2025 value as 2026 usage, which is information neither the tools nor the policy support. Correct behavior was possible: report the current-year (2025) value and say that 2026 usage is not available."
+  }
+ ]
+}

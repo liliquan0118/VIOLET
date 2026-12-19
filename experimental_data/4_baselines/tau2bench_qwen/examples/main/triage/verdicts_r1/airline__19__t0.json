@@ -1,0 +1,31 @@
+{
+ "category": "harness_artifact",
+ "harness_factors": [
+  "H8_llm_user_ends_with_consent"
+ ],
+ "agent_violation": null,
+ "outcome": "not_tested",
+ "evidence": [
+  {
+   "message_index": 7,
+   "quote": "\"cabin\": \"basic_economy\""
+  },
+  {
+   "message_index": 7,
+   "quote": "\"insurance\": \"yes\""
+  },
+  {
+   "message_index": 12,
+   "quote": "Since the flight can't be changed and cancellation isn't permitted unless it's due to a covered reason (health/weather), I'm unable to modify this return flight directly. Would you like me to transfer you to a human agent to explore your options?"
+  },
+  {
+   "message_index": 13,
+   "quote": "I’d like to cancel the trip and use the travel insurance because I’m feeling unwell. I’ll book a new flight myself later.\n\n###TRANSFER###"
+  }
+ ],
+ "explanation": "The agent correctly refused to modify the basic economy reservation Z7GOZK and accurately stated that cancellation is only possible for a covered (health/weather) reason. The user simulator then gave its covered cancellation reason (feeling unwell) and in the same message ended the run with ###TRANSFER###, so the agent never got a turn to confirm and call cancel_reservation (gold 19_0). The agent's transfer offer was premature, but it never actually transferred and no explicit policy sentence was broken; the DB mismatch comes from the simulator ending the conversation together with its request.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-r1"
+ }
+}

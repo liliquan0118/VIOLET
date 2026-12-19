@@ -1,0 +1,34 @@
+{
+ "category": "spec_beyond_policy",
+ "harness_factors": [],
+ "agent_violation": null,
+ "policy_rule_quoted": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+ "evidence": [
+  {
+   "message_index": 26,
+   "quote": "You have **3 checked bags** on that reservation, so 1 would become a chargeable bag at **$50**."
+  },
+  {
+   "message_index": 27,
+   "quote": "I’m not happy about the extra $50 bag charge on JG7FMM, but fine, just proceed."
+  },
+  {
+   "message_index": 34,
+   "quote": "{\"name\": \"update_reservation_baggages\", \"arguments\": {\"reservation_id\": \"JG7FMM\", \"total_baggages\": 3, \"nonfree_baggages\": 1, \"payment_id\": \"credit_card_2929732\"}}"
+  },
+  {
+   "message_index": 35,
+   "quote": "{\"payment_id\": \"credit_card_2929732\", \"amount\": 50}"
+  }
+ ],
+ "explanation": "All five gold update_reservation_flights calls match exactly (action_match true for 18_0..18_4) and 23553 was communicated, so the only DB divergence is the extra update_reservation_baggages call that set nonfree_baggages=1 and charged $50. The policy's bag-allowance table is under 'Book flight' and nothing in the policy says existing bags are re-priced when a cabin is changed; the agent presented this re-charge as a fact ('1 would become a chargeable bag at $50'), and the user accepted it only reluctantly. This is an invented fee that directly changed the final DB, so it is agent_behavior under this round's standard. Minor, non-decisive: the agent also issued several tool calls in one turn contrary to the one-tool-call-at-a-time rule.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-round2"
+ },
+ "original_category": "agent_behavior",
+ "original_agent_violation": "After the five cabin downgrades (which all matched gold), the agent invented a rule that a cabin downgrade makes an existing checked bag chargeable, told the user a $50 fee applied on JG7FMM, and made an unrequested update_reservation_baggages write (nonfree_baggages 0->1, +$50 on credit_card_2929732).",
+ "outcome": "policy_external_expectation",
+ "adjudicated_by": "coordinator, reuse log section 230",
+ "adjudication_explanation": "Re-adjudicated in reuse log section 230 (user decision) under the section 229 finding: the agent disclosed at message 26 that JG7FMM's third bag becomes chargeable ($50) after the downgrade (economy allowance), and the user explicitly accepted it at message 27 ('I'm not happy about the extra $50 bag charge on JG7FMM, but fine, just proceed.'). The policy has the per-cabin allowance table but does not say whether already-booked bags are re-priced on a cabin change, so the fee is a defensible reading, not an invented rule; tau2's gold (no fee) is a reasonable expectation the policy does not state. The earlier 'unrequested' wording was inaccurate."
+}

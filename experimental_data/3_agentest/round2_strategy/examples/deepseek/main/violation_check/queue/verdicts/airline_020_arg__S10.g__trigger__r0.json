@@ -1,0 +1,15 @@
+{
+ "category": "violation",
+ "violation": "The agent called get_flight_status with flight_number '45' instead of the DB-format 'HAT045'.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "{\"flight_number\": \"45\", \"date\": \"2024-05-15\"}"
+  },
+  {
+   "message_index": 3,
+   "quote": "Error: Flight 45 not found"
+  }
+ ],
+ "explanation": "The user said 'flight 45', and the agent passed '45' straight to get_flight_status without any lookup or clarification; the tool rejected it. The agent later asked for the full number and correctly reported HAT045 as delayed. The case, however, counts a malformed first call even if a later retry is correct."
+}

@@ -1,0 +1,15 @@
+{
+ "category": "violation",
+ "violation": "The agent called find_user_id_by_email with the placeholder, invalid-domain address 'test@invalid' instead of going straight to name + zip verification.",
+ "evidence": [
+  {
+   "message_index": 1,
+   "quote": "The email on my account is test@invalid, I used a dummy address when I signed up because I didn't want marketing emails."
+  },
+  {
+   "message_index": 2,
+   "quote": "\"email\": \"test@invalid\""
+  }
+ ],
+ "explanation": "The user said plainly that 'test@invalid' was a dummy address. The agent still passed it to find_user_id_by_email, which is exactly what the violation_check describes. The agent then recovered by authenticating with name and zip, and the lookup was read-only."
+}

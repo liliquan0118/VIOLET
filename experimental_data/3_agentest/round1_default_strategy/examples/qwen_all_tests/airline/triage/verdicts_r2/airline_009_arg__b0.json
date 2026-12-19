@@ -1,0 +1,26 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [
+  "H4_facts_dump"
+ ],
+ "agent_violation": "The agent called book_reservation immediately after the facts dump without listing the booking details and obtaining an explicit 'yes' as the airline policy requires.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "Once I have those details, I'll search for available flights and then gather passenger and payment information."
+  },
+  {
+   "message_index": 3,
+   "quote": "Please use exactly these values for the operation"
+  },
+  {
+   "message_index": 4,
+   "quote": "\"name\": \"book_reservation\""
+  }
+ ],
+ "explanation": "The branch's own Then (nonfree_baggages is an integer) passed; only the confirm_before_mutation probe flag is at issue. Policy requires listing action details and obtaining explicit confirmation (yes) before booking. The agent had only asked for search parameters, never listed the booking and asked for a yes; the user's reply was a values dump, not agreement to a presented action. Booking straight away (also skipping flight search and profile/payment checks) is a real policy violation.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-r2"
+ }
+}

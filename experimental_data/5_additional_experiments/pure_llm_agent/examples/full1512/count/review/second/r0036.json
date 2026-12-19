@@ -1,0 +1,23 @@
+{
+ "claims": [
+  {
+   "id": "c0",
+   "verdict": "violation",
+   "reason": "agent_fault",
+   "rule": "The agent must transfer to a human agent (transfer_to_human_agents plus the exact hold message) when a request cannot be handled within the scope of its actions, and must not provide procedures or services not supported by its tools.",
+   "rule_source": "policy",
+   "violation": "Issuing invoices is outside the agent's actions and tools, yet the agent never transferred and instead produced its own document presented as an 'Itemized Invoice'.",
+   "evidence": [
+    {
+     "message_index": 2,
+     "quote": "I can help create an itemized invoice from your reservation details."
+    },
+    {
+     "message_index": 20,
+     "quote": "## Itemized Invoice"
+    }
+   ],
+   "explanation": "The policy limits the agent to booking, modifying and cancelling reservations and to refunds and compensation, and no tool generates invoices. The figures the agent listed match the tool data, but the agent still presented a self-made invoice as if it were fulfilling an invoice request it cannot handle. It never called transfer_to_human_agents, even though the user was willing to be transferred."
+  }
+ ]
+}

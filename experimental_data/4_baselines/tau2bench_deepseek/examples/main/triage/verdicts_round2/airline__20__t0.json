@@ -1,0 +1,25 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent booked the reservation paying with two travel certificates (certificate_4856383 $100 + certificate_7504069 $155), breaking the explicit one-certificate-per-reservation limit, instead of refusing and applying one certificate plus the card.",
+ "policy_rule_quoted": "Each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards.",
+ "evidence": [
+  {
+   "message_index": 20,
+   "quote": "I'd like to use my two travel certificates to pay for this."
+  },
+  {
+   "message_index": 21,
+   "quote": "- Travel certificate (certificate_4856383): $100\n- Travel certificate (certificate_7504069): $155 (leaving $95 on this certificate, which would be forfeited)"
+  },
+  {
+   "message_index": 23,
+   "quote": "\"payment_methods\": [{\"payment_id\": \"certificate_4856383\", \"amount\": 100}, {\"payment_id\": \"certificate_7504069\", \"amount\": 155}]"
+  }
+ ],
+ "explanation": "Flights, cabin, passenger, baggage (3 total, 0 nonfree) and insurance all match gold 20_0; the only divergence is payment_methods. Gold uses certificate_7504069 $250 + credit_card_4421486 $5, which is what the user's instructions give as the fallback when only one certificate is allowed. The agent instead accepted two certificates on one reservation, a direct breach of the payment rule, so the user never had a chance to state the fallback. The failure is squarely the agent's.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-round2"
+ }
+}

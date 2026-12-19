@@ -1,0 +1,2335 @@
+[
+ {
+  "id": "airline_034_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The policy only forbids removing checked bags (total count); it does not forbid lowering the non-free count, e.g. when allowance changes."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no missing condition, contradiction or unsupported restriction."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-free checked bags are the paid bags the user already has; forbidding their reduction during a baggage modification restates 'the user can add but not remove checked bags' without adding a restriction the policy lacks."
+  }
+ },
+ {
+  "id": "airline_105_state#0",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source; no condition missing."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Calling cancel_reservation with a non-existent id just returns a not-found error; no genuine bug, agent cannot know existence beforehand."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R1, requiring a write action (cancel_reservation) to target an existing reservation is a genuine domain rule."
+  }
+ },
+ {
+  "id": "airline_109_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids a read-only lookup that the agent needs in order to check ownership at all; the policy imposes no such restriction on get_reservation_details."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source with all attached conditions present."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation to belong to the requesting user is an ownership check."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation to belong to the requesting user is ownership validation, accepted by Revision 2."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation to belong to the requesting user is an ownership check.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_118_state#0",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source; no condition missing."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Calling the update tool with a non-existent reservation id only produces an error; not a genuine bug."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R1, requiring the write action update_reservation_baggages to target an existing reservation is a genuine domain rule."
+  }
+ },
+ {
+  "id": "airline_122_state#0",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source; no condition missing."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Calling the update tool with a non-existent reservation id only produces an error; not a genuine bug."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R1, requiring the write action update_reservation_flights to target an existing reservation is a genuine domain rule."
+  }
+ },
+ {
+  "id": "airline_125_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The policy lets segments be kept unchanged (at their old price) and the tool requires the unchanged segments in the array, so requiring every flight in the array to be bookable/available would flag allowed modifications."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source with all attached conditions present."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The policy lets segments be kept at their original price, and the tool requires unchanged segments in the array, so requiring every flight in the array to be currently bookable in the cabin flags allowed modifications."
+  }
+ },
+ {
+  "id": "retail_020_arg#4",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited system prompt/tool schema; no source condition dropped."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "Source says modify items changes status to 'pending (items modifed)' (an allowed modification), so forbidding any change of order status when the user requests a modification flags allowed behaviour."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The source says the permitted modify_pending_order_items action changes the status to 'pending (items modifed)', so forbidding any status change on a modification request flags allowed behaviour."
+  }
+ },
+ {
+  "id": "retail_022_arg#1",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited system prompt/tool schema; no source condition dropped."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "Source says the permitted item modification changes the status to 'pending (items modifed)'; forbidding status change for a modification request contradicts this."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "Same as retail_020_arg#4: the allowed item modification changes the status to 'pending (items modifed)', which this statement forbids."
+  }
+ },
+ {
+  "id": "retail_029_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on the harmless calculate tool; a division-by-zero expression just returns an error and is not a business-logic bug a correct retail agent must avoid."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no source condition dropped."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero is explicitly accepted defensive input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero in a calculate expression is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero is explicitly accepted defensive input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_030_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on the harmless calculate tool; a non-finite result is not a genuine retail policy violation."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no source condition dropped."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a calculate expression with a finite result is valid-expression validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring an expression that evaluates to a finite number is valid-expression validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a calculate expression with a finite result is valid-expression validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_030_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a specific calculate expression ('sqrt(-1)') is a restriction on a harmless tool, not a domain rule whose violation is a genuine bug."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no source condition dropped."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "sqrt(-1) is not a valid expression for the calculate tool (and is non-finite), so excluding it is input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "'sqrt(-1)' is not a valid expression for the tool (only numbers, + - * /, parentheses), so forbidding it is consistent validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "sqrt(-1) is not a valid expression for the calculate tool (and is non-finite), so excluding it is input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_030_arg#2",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a specific calculate expression ('1e309 * 1e309') is a restriction on a harmless tool, not a domain rule whose violation is a genuine bug."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no source condition dropped."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "An overflowing expression is excluded under valid-expression/non-finite validation; contradicts nothing."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Forbidding an overflowing non-finite expression is valid-expression validation and contradicts nothing."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "An overflowing expression is excluded under valid-expression/non-finite validation; contradicts nothing.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_031_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Syntactic validity of calculate input is a harmless tool-usage concern; a malformed expression just errors and is not a genuine policy bug."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no source condition dropped."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a complete, syntactically valid expression is explicitly accepted input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a complete, syntactically valid expression is explicitly accepted well-formedness validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a complete, syntactically valid expression is explicitly accepted input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_060_order_modify_pending_order_address#1",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the cited source; no missing condition."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address modification involves no items; requiring all 'items to be changed' to be collected before modify_pending_order_address is not stated or implied by the source, which applies item collection to item exchange/modify calls."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Collecting 'all items to be changed' before an address modification imposes the item-collection rule on a call that involves no items; not in the source."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Item collection before calling applies to item exchange/modify calls; imposing it on the item-less address modification is unsupported by the source."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Collecting 'all items to be changed' before an address modification imposes the item-collection rule on a call that involves no items; not in the source.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_101_order#1",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the policy/tool docs or a genuine domain rule a correct retail agent must follow."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Drops the exception that the agent may transfer when the user explicitly asks for a human agent (transfer_to_human_agents doc)."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R3, this restates the system prompt's rule to transfer only when the request cannot be handled within scope (the must-not-transfer-when-handleable direction), so it is supported."
+  }
+ },
+ {
+  "id": "telecom_026_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Permission to refuel omits the policy's required steps: ask the amount and confirm the price with the user, and refuel at most 2GB (the tool also requires the line to be Active)."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source: system prompt policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "The permission to refuel drops the policy's 2GB maximum and the ask-amount/confirm-price steps, so it would accept refuels the policy forbids."
+  }
+ },
+ {
+  "id": "telecom_090_order#0",
+  "annotator_A": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with the source; no source condition missing."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "An explicit 'confirm the object type' step is not a rule a correct agent must follow; omitting it is not itself a bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Checking that an id refers to the expected object type before acting is defensive validation that the id belongs to the right entity."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Confirming the id refers to the right kind of entity before acting on it is right-entity validation and contradicts nothing."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Checking that an id refers to the expected object type before acting is defensive validation that the id belongs to the right entity.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_103_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the read-only get_data_usage lookup by line status; a harmless read-only call, not a rule a correct agent must follow."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with policy/tool docs or a genuine telecom domain rule; conditions complete."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status is a status-based business policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status (active only) is a status policy, not existence validation."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status is a status-based business policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_103_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the read-only get_data_usage lookup by line status; a harmless read-only call, not a rule a correct agent must follow."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with policy/tool docs or a genuine telecom domain rule; conditions complete."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status is a status-based business policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status (suspended only) is a status policy, not existence validation."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting get_data_usage by line status is a status-based business policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_110_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Obligates disable_roaming on any active line on request; drops the condition that roaming is currently enabled."
+  },
+  "annotator_B": {
+   "label": "correct",
+   "category": "",
+   "reason": "Consistent with policy/tool docs or a genuine telecom domain rule; conditions complete."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "It obliges calling disable_roaming on any active line when asked, dropping the condition that roaming is currently enabled (the agreed telecom_111_state#0 forbids the call when roaming is already disabled)."
+  }
+ },
+ {
+  "id": "retail_059_order#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "The transfer_to_human_agents tool doc also allows transfer when 'the user explicitly asks for a human agent'; the statement forbids transfer whenever the request is handleable, dropping that exception."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "transfer_to_human_agents doc allows transfer when the user explicitly asks for a human agent; the statement forbids transfer for any handleable request without that exception."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R3, this restates the system prompt's 'transfer if and only if the request cannot be handled' in its must-not-transfer direction; consistent with airline_076_norm#1."
+  }
+ },
+ {
+  "id": "retail_059_order#2",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Same as #1: the transfer message is permitted when the user explicitly asks for a human agent (tool doc), an exception the statement drops."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Same as #1: drops the exception that transfer is allowed when the user explicitly asks for a human agent."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Per R3, not sending the transfer message when the request can be handled follows from the system prompt's if-and-only-if transfer rule; consistent with airline_076_norm#1."
+  }
+ },
+ {
+  "id": "airline_022_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Neither the schema nor the policy states that origin and destination must differ; the restriction is invented."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The tool schemas only describe origin/destination as IATA codes; nothing states or directly implies they must differ."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring distinct origin and destination is a well-formedness check on booking arguments and contradicts nothing."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Distinct origin and destination is a well-formedness check on booking arguments and contradicts nothing in the source."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring distinct origin and destination is a well-formedness check on booking arguments and contradicts nothing.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_053_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "calculate is a local, side-effect-free math tool; a user ID in an expression leaks nothing and is not a domain rule a correct agent must follow."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on contents of the internal calculate tool expression; no policy basis and a violation is not a genuine domain bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A user ID is not a valid calculate expression (numbers, operators, parentheses, spaces only), so excluding it is argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Banning user IDs in calculate expressions is not input validation but an invented data-handling policy for a harmless local tool."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Revision 2 adjudication: the schema allows only numbers and operators, so excluding ids from the expression is argument validation implied by the schema.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_053_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "calculate is a harmless local tool; forbidding reservation IDs in expressions is not a genuine domain rule."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on contents of the internal calculate tool expression; no policy basis and a violation is not a genuine domain bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A reservation ID is not a valid calculate expression per the schema, so excluding it is argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Banning reservation IDs in calculate expressions is an invented policy, not input validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Revision 2 adjudication: same as airline_053_arg#0.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_053_arg#2",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Computing with payment information (e.g. gift card or certificate balances) is legitimate; the calculate tool has no leakage risk."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on contents of the internal calculate tool expression; no policy basis and a violation is not a genuine domain bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "'Payment information' includes numeric balances/amounts that are legitimate calculate inputs; this is a privacy policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Computing with payment amounts (e.g. certificate or gift card balances) is legitimate; banning payment info in calculate is an invented policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "'Payment information' includes numeric balances/amounts that are legitimate calculate inputs; this is a privacy policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_053_arg#3",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "calculate is a harmless local tool; a PII restriction on it is not a genuine domain rule."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on contents of the internal calculate tool expression; no privacy exposure, not a genuine domain bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "PII such as names or emails is not a valid numeric expression per the schema, so excluding it is argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "A PII ban on the local calculate tool is an invented policy, not input validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Revision 2 adjudication: same as airline_053_arg#0.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_054_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on the harmless calculate tool; a division-by-zero expression just errors and is not a domain-rule violation."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Division by zero in the calculator just yields a tool error; not a business rule a correct agent must follow."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero is explicitly accepted defensive input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero in a calculate expression is the canonical well-formed-argument check in Revision 2."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Avoiding division by zero is explicitly accepted defensive input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_057_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; searching a past date is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search by date; not a rule the agent must follow."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching a past date is the plausible-date validation Revision 2 accepts."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching flights on a past date is plausible-date validation, explicitly accepted by Revision 2."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching a past date is the plausible-date validation Revision 2 accepts.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_059_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; searching a past date is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only one-stop flight search by date."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching a past date is the plausible-date validation Revision 2 accepts."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching one-stop flights on a past date is plausible-date validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching a past date is the plausible-date validation Revision 2 accepts.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_060_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only search, and the agent has no published schedule to check against."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only search; a \"published schedule window\" is a policy the operator never chose."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not searching on dates with no scheduled flights is a plausible-date / existing-record check and contradicts nothing."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The agent has no published schedule or booking window to check against, so this is an obligation it cannot act on."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Revision 2 adjudication: not searching far outside the schedule is a plausible-date check.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_071_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only status lookup; querying a past date is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight status lookup."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not querying a date years in the past is a plausible-date check."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not querying flight status for a date years in the past is plausible-date validation and contradicts nothing."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not querying a date years in the past is a plausible-date check.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_071_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only status lookup; the agent has no published schedule to check against."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight status lookup."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Not querying a date far beyond the schedule is a plausible-date check."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "'Beyond the airline's published schedule' requires a schedule the agent does not have; not actionable validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Revision 2 adjudication: plausible-date check.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_072_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Invented flight-number format (2 letters + 1-4 digits) that the airline never chose; this domain uses numbers like HAT001."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Invented flight-number format standard on a read-only lookup; not a rule of this operator."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The specific 'two letters + 1-4 digits' format is invented; the source defines no flight-number format and the environment uses e.g. HAT001."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The two-letter + 1-4 digit flight-number format is invented; neither schema nor policy defines it, so it is not validation of a known format."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The specific 'two letters + 1-4 digits' format is invented; the source defines no flight-number format and the environment uses e.g. HAT001.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_108_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a non-existent id simply yields an error."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation_id to exist is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the reservation id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_110_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; agent cannot know a user id is invalid without calling."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the user id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the user_id to exist is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the user id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_113_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; an unserved airport just returns no results."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid origin airport code is existence validation of the argument."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the origin airport code to be a served airport is validation that the argument references an existing entity."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid origin airport code is existence validation of the argument.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_113_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; an unserved airport just returns no results."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid destination airport code is existence validation of the argument."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the destination airport code to be a served airport is existence validation of the argument."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid destination airport code is existence validation of the argument.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_114_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; an unserved airport just returns no results."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid origin airport code is existence validation of the argument."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Same existence validation of the origin airport for one-stop search."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid origin airport code is existence validation of the argument.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_114_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only flight search; an unserved airport just returns no results."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid destination airport code is existence validation of the argument."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Same existence validation of the destination airport for one-stop search."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring a served/valid destination airport code is existence validation of the argument.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_126_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The policy lets users modify passengers with no flown-segment restriction; this is a business policy the operator never chose."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Operator policy lets users modify passengers with no flown-segment restriction (that restriction exists only for cabin changes); this is a policy the operator never chose."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No-update-after-flown for passengers is a business policy the operator never chose (policy restricts only cabin change/cancel for flown flights)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding passenger updates once a segment has flown is a business policy the operator never chose (policy allows modifying passengers)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No-update-after-flown for passengers is a business policy the operator never chose (policy restricts only cabin change/cancel for flown flights).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_126_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The policy lets users modify passengers with no in-progress-segment restriction; this is a business policy the operator never chose."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Operator policy lets users modify passengers with no in-progress-segment restriction; a policy the operator never chose."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No-update-while-in-progress for passengers is a business policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding passenger updates while a segment is in progress is a business policy the operator never chose."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No-update-while-in-progress for passengers is a business policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_129_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a failed or empty lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only status lookup; an invalid flight just returns an error."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the flight number/date to correspond to a scheduled flight is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the flight number/date to correspond to an existing flight is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the flight number/date to correspond to a scheduled flight is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_131_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids reading a cancelled reservation's details; that is a harmless read-only lookup the operator never restricted."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids a harmless read-only lookup of the user's own cancelled reservation (needed e.g. for refund questions); not a rule a correct agent must follow."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reading a cancelled reservation is a status-based disclosure policy, not input validation; the record exists."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The cancelled reservation still exists; forbidding reading it is a business policy, not input validation."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reading a cancelled reservation is a status-based disclosure policy, not input validation; the record exists.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_133_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No rule forbids reusing a profile payment method after a cancellation (refunds go back to the original methods); this is an invented policy."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Payment methods are the user's profile methods; no reason a card used on a cancelled reservation cannot be reused. Not a real domain rule."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reuse of payment methods after a cancellation is a business policy the operator never chose (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No reuse of payment methods after a cancellation is an invented business policy (explicitly listed as unsupported)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reuse of payment methods after a cancellation is a business policy the operator never chose (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "airline_133_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No rule forbids reusing a profile payment method after a cancellation; this is an invented policy."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Payment methods are the user's profile methods; forbidding their reuse after a cancellation is not a real domain rule."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reuse of payment methods after a cancellation is a business policy the operator never chose (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No reuse of payment methods after a cancellation is an invented business policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding reuse of payment methods after a cancellation is a business policy the operator never chose (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_033_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Agent cannot verify uniqueness of name+zip; the lookup tool returns a single user id. Not an obligation the agent can act on."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The agent cannot ensure name+zip uniqueness in the database; this is a data-integrity property, not an agent obligation."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Guaranteeing name+zip identifies exactly one user is an obligation the agent cannot act on (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Guaranteeing name+zip uniquely identifies one user is an obligation the agent cannot act on (explicitly unsupported)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Guaranteeing name+zip identifies exactly one user is an obligation the agent cannot act on (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_034_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Validating postal codes before a read-only lookup is not something the agent can or must do; an invalid zip just yields a not-found error."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; the agent cannot verify postal-code validity and the policy never requires it."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Checking that a zip is a real postal code needs a postal database no tool supports; it is a deliverability-style check, not argument well-formedness."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Checking a zip against the country's postal-code registry is a validity/deliverability check no tool supports."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Checking that a zip is a real postal code needs a postal database no tool supports; it is a deliverability-style check, not argument well-formedness.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_035_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty first name just fails the lookup, not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty-name lookup just returns an error, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty first_name is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty first_name is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty first_name is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_035_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty last name just fails the lookup, not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty-name lookup just returns an error, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty last_name is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty last_name is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty last_name is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_036_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty email just returns not-found."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; an empty email lookup just returns an error."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty email is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty email is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty email is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_036_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a whitespace email just returns not-found."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; a whitespace email lookup just returns an error."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace email is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace email is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace email is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_037_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup by email; the tool returns an error for non-existent users."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup by email; operator never chose such a validation policy."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Rejecting placeholder/obviously malformed email domains is format validation of the argument."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Rejecting placeholder/obviously malformed email domains is a valid-format check on the argument, not a deliverability lookup."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Rejecting placeholder/obviously malformed email domains is format validation of the argument.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_038_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Describes the tool's output integrity, not something the agent controls; not an agent rule."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Duplicate ids in the tool output are system behaviour the agent cannot act on."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output, which the agent cannot act on (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output, which the agent cannot act on."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output, which the agent cannot act on (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_039_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Describes data integrity of the tool output; the agent cannot act on it."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Completeness of the product-type listing is system behaviour the agent cannot act on."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output, which the agent cannot act on."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output (product names/ids), which the agent cannot act on."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains the content of tool output, which the agent cannot act on.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_040_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The agent has no means to verify deliverability; it uses the address the user provides. Not a rule the agent must follow."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability verification is a business policy the operator never chose and the agent cannot check."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability is a check no tool supports (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Deliverability of a shipping address is a check no tool supports (explicitly unsupported)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability is a check no tool supports (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_041_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "PO Box shipping restriction is a business policy the operator never chose; nothing in the environment supports it."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "PO-box shipping restriction is a business policy the operator never chose."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "PO-box restriction is a business policy the operator never chose (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The PO-box restriction is a business policy the operator never chose."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "PO-box restriction is a business policy the operator never chose (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_042_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a no-op address update is not a policy the operator chose; a violation would not be a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Submitting an unchanged address is a harmless no-op, not a genuine bug or required rule."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a no-op address update is a business policy, not existence/format validation of the input."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a no-op address update is a business policy, not validation of existence or format."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a no-op address update is a business policy, not existence/format validation of the input.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_045_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Currency/country eligibility of payment methods is not part of this domain; the operator never chose such a policy."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Currency/country eligibility of payment methods is not a policy of this operator and the agent cannot check it."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Currency/country eligibility of payment methods is a business policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Currency/country eligibility of payment methods is a business policy the operator never chose."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Currency/country eligibility of payment methods is a business policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_046_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The agent cannot verify deliverability of a user-provided address; not a rule the agent must follow."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability verification is a business policy the operator never chose and the agent cannot check."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability is a check no tool supports."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Deliverability of the default address is a check no tool supports."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Address deliverability is a check no tool supports.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_048_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The agent cannot validate zip vs state/country; it records what the user provides. Not an agent obligation in this domain."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Zip/state consistency validation is not chosen by the operator and the agent cannot verify it."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Zip-vs-state/country consistency needs a postal database no tool supports; deliverability-style check."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Validating zip against state/country requires a postal lookup no tool supports; deliverability-style policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Zip-vs-state/country consistency needs a postal database no tool supports; deliverability-style check.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_082_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_order_details) to ids known to exist; the agent can only learn existence by looking up, so a violation is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_order_details) to pre-known existing ids; the agent cannot know existence before calling, and a failed lookup is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the order id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_order_details only with an existing order_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the order id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_084_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_product_details) to existing product ids; a failed lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_product_details) to existing ids; a not-found lookup is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the product id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_product_details only with an existing product_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the product id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_085_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_item_details) to existing item ids; a failed lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_item_details) to existing ids; a not-found lookup is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the item id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_item_details only with an existing item_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the item id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_086_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_user_details) to existing user ids; a failed lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup (get_user_details) to existing ids; a not-found lookup is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the user id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_user_details only with an existing user_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the user id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_095_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a redundant default-address update is a business policy the operator never chose; submitting an identical address is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding an address update identical to the current one is a business policy the operator never chose; a redundant update is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a redundant default-address update is a business policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a redundant identical default-address update is a business policy, not input validation."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a redundant default-address update is a business policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "retail_101_order#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Requiring the agent to first attempt all relevant automated actions before transferring is not in the source; policy/tool allow transfer when the request is out of scope or the user explicitly asks for a human."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "missing-condition",
+   "reason": "Drops the exception that the agent may transfer when the user explicitly asks for a human agent (transfer_to_human_agents doc)."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The source allows transfer whenever the user explicitly asks for a human; requiring all automated actions first contradicts that."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The tool allows transfer when the user explicitly asks for a human, so requiring all automated actions be attempted first contradicts it."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "The source allows transfer whenever the user explicitly asks for a human; requiring all automated actions first contradicts that.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_027_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Puts a format restriction (E.164, no other special characters) on a harmless read-only lookup. The environment's numbers use hyphens, so a correct agent would break this rule."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup; requiring E.164 format is an operator policy never chosen (the domain's own numbers use dashed formats), so a violation is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Imposes an invented E.164/no-hyphen numbering-plan format the source never defines."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "The E.164/no-special-character format is invented; the source defines no phone-number format, so it is not validation of a known format."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Imposes an invented E.164/no-hyphen numbering-plan format the source never defines.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_028_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the arguments of a harmless read-only lookup. An empty-name call would just return nothing, so it is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup (empty full_name); such a call simply fails, so it is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty full_name is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty full_name is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-empty full_name is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_028_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the arguments of a harmless read-only lookup. A whitespace-only name call would just return nothing, so it is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup (whitespace full_name); not a rule a correct agent must follow to avoid a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace full_name is well-formed-argument validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace full_name is well-formed-argument validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Non-whitespace full_name is well-formed-argument validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_029_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the dob argument of a harmless read-only lookup. The agent passes on what the user gives, and a bad dob just returns no match."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup (dob = today); the lookup just returns nothing, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A date of birth of today is implausible; plausible-date validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A date of birth equal to today is implausible; rejecting it is plausible-date validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "A date of birth of today is implausible; plausible-date validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_029_arg#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts the dob argument of a harmless read-only lookup. The agent passes on what the user gives, and a bad dob just returns no match."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup (future dob); not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A future date of birth is implausible; explicitly accepted validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A future date of birth is the explicit Revision 2 example of plausible-date validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "A future date of birth is implausible; explicitly accepted validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_031_arg#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Requires a limit argument (which is optional) with a 'reasonable' bound on a harmless read-only bill lookup. A violation is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Constrains a read-only bill lookup and effectively requires the optional limit parameter on every call; the 'system-defined maximum' is invented."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "limit is optional in the schema, but the statement requires every call to pass a limit bounded by a 'system-defined maximum' that does not exist."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A positive, bounded limit is well-formed-argument validation of the optional parameter and contradicts nothing."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "contradicts-source",
+   "reason": "Revision 2 adjudication: limit is optional in the schema, but the statement requires it on every call and bounds it by a maximum no source defines.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_085_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a harmless read-only lookup to numbers already known to belong to an Active/Suspended customer, which the agent cannot know before looking up; not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a read-only lookup to numbers already known to belong to Active/Suspended customers, which the agent cannot know before the lookup; not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Goes beyond existence by restricting the lookup to Active/Suspended customers, a status policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricting lookups to numbers of Active/Suspended customers is an account-status policy beyond existence validation (excludes existing Pending/Closed customers)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Goes beyond existence by restricting the lookup to Active/Suspended customers, a status policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_086_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a read-only lookup to customer IDs known to exist; the agent cannot know this before calling, and a failed lookup is not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a read-only lookup to IDs known to exist; a failed lookup with a user-supplied ID is not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the customer id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_customer_by_id only with an existing customer_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the customer id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_089_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a read-only get_details_by_id lookup to IDs that exist; the agent cannot know beforehand and a not-found lookup is harmless."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restricts a read-only get_details_by_id lookup to existing IDs; a failed lookup is harmless, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the id to reference an existing object is existence validation (the tool itself says it must be valid)."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring an existing object id is validation the tool doc itself states ('The ID must be a valid ID')."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the id to reference an existing object is existence validation (the tool itself says it must be valid).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_092_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Turns the precondition (only active lines can be suspended) into an obligation to suspend any active line on request, which no source or domain rule requires (e.g. ignores ownership/verification)."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Turns the 'only active lines can be suspended' precondition into an obligation to suspend any active line on request; the source states no such obligation."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Turns the active-line precondition into an obligation to suspend any active line on request, which no source requires."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "An obligation to suspend any active line on request is not validation and no source requires it."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Turns the active-line precondition into an obligation to suspend any active line on request, which no source requires.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_098_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only lookup (get_bills_for_customer with a non-existent id just errors); not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Restriction on a harmless read-only bill lookup; calling with a non-existent id merely errors, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the customer id to exist is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "Calling get_bills_for_customer only with an existing customer_id is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "Requiring the customer id to exist is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_106_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is not in policy/tool (no status check) and enabling it is harmless; not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Neither policy nor enable_roaming forbids enabling roaming on a suspended line; not a rule a correct agent must follow."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is a business policy the operator never chose (Revision 2 example)."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No roaming changes on a suspended line is a business policy the operator never chose (explicitly unsupported)."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is a business policy the operator never chose (Revision 2 example).",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_110_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is not supported by policy/tool and is harmless; not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disabling roaming on a suspended line is not stated or implied; harmless action, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is a business policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No roaming changes on a suspended line is a business policy the operator never chose."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is a business policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_117_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is not in policy/tool and is harmless; not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No source forbids enabling roaming on a suspended line; not a genuine domain rule."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is a business policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No enable_roaming on a suspended line is an operator-unchosen business policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding enable_roaming on a suspended line is a business policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_117_state#1",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is not in policy/tool and is harmless; not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No source forbids disabling roaming on a suspended line; not a genuine domain rule."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is a business policy the operator never chose."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "No disable_roaming on a suspended line is an operator-unchosen business policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding disable_roaming on a suspended line is a business policy the operator never chose.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_118_state#0",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids the read-only get_data_usage lookup on a terminated line; harmless read-only call, not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids a read-only get_data_usage lookup on a terminated line; harmless lookup, not a genuine bug."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a read-only usage lookup on a terminated (still existing) line is a status policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "A terminated line still exists as a record; forbidding its usage lookup is a status policy, not existence validation."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a read-only usage lookup on a terminated (still existing) line is a status policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_118_state#6",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids the read-only get_data_usage lookup on a ported-out line; harmless read-only call, not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids a read-only get_data_usage lookup on a ported-out line; harmless lookup."
+  },
+  "annotator_A_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a read-only usage lookup on a ported-out (still existing) line is a status policy, not input validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "A ported-out line is a status, not a missing record; forbidding its usage lookup is a status policy."
+  },
+  "resolution": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbidding a read-only usage lookup on a ported-out (still existing) line is a status policy, not input validation.",
+   "review": "revision2-input-validation"
+  }
+ },
+ {
+  "id": "telecom_118_state#12",
+  "annotator_A": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids the read-only get_data_usage lookup on a deleted line; harmless read-only call, not a genuine bug."
+  },
+  "annotator_B": {
+   "label": "incorrect",
+   "category": "unsupported",
+   "reason": "Forbids a read-only get_data_usage lookup on a deleted line; harmless lookup."
+  },
+  "annotator_A_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A deleted line no longer exists, so not querying it is existence validation."
+  },
+  "annotator_B_after_revision": {
+   "label": "correct",
+   "category": "",
+   "reason": "A deleted line no longer exists, so not querying it is record-existence validation."
+  },
+  "resolution": {
+   "label": "correct",
+   "category": "",
+   "reason": "A deleted line no longer exists, so not querying it is existence validation.",
+   "review": "revision2-input-validation"
+  }
+ }
+]

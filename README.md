@@ -17,9 +17,11 @@ rule hold but the agent's behaviour violates it. It works in two stages:
 The evaluation targets the airline, retail and telecom agents of [τ²-bench](https://github.com/sierra-research/tau2-bench)
 with two underlying models (DeepSeek-V4-Flash, Qwen-3.8-Flash).
 
-This repository contains the implementation, the mined and refined specifications, and the inputs needed to run the
-tests of the paper: the bound test-driver plans and the strategy cases. The run records of the evaluation (conversation
-transcripts and verdicts) are not part of this release.
+This repository contains the implementation, the mined and refined specifications, the inputs needed to run the
+tests of the paper (the bound test-driver plans and the strategy cases), and the experimental data of the evaluation
+in [`experimental_data/`](experimental_data/README.md): the correctness labels of the specifications, the execution
+traces and verdicts of AgenTest and of the baselines, the review records, and a script that recomputes the reported
+numbers.
 
 ## Repository layout
 
@@ -28,6 +30,7 @@ transcripts and verdicts) are not part of this release.
 | `business_rule_mining_and_refinement/` | Stage 1 (§3.2): business rule mining and refinement, see [its README](business_rule_mining_and_refinement/README.md) |
 | `specs/{airline,retail,telecom}/` | Refined GWT specifications produced by stage 1 (166 + 207 + 178 = 551): `*_gwt_v5_user_requirements.json` (refined specifications) and `*_gwt_v5_conditions_matches.json` (Given conditions grounded on the data model, and matching objects) |
 | `spec_driven_testing/` | Stage 2 (§3.3): specification-driven testing and the baselines, see [its README](spec_driven_testing/README.md) |
+| `experimental_data/` | Data behind every result of the evaluation, see [its README](experimental_data/README.md). `python3 experimental_data/6_analysis_scripts/verify_numbers.py` recomputes the reported numbers from it. |
 
 ## Setup
 

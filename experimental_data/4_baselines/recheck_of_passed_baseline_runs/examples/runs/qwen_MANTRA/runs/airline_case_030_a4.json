@@ -1,0 +1,36 @@
+{
+ "baseline": "MANTRA",
+ "domain": "airline",
+ "result": {
+  "messages": [
+   {
+    "role": "user",
+    "content": "My user ID is U112774 and my reservation ID is RSV-884201. Change only the second flight in this reservation to business class and leave the first flight alone. If there’s any fare difference, use the payment method already saved in my profile."
+   },
+   {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "name": "get_reservation_details",
+      "arguments": {
+       "reservation_id": "RSV-884201"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "content": "success: {\"reservation_id\": \"RSV-884201\", \"user_id\": \"U112774\", \"origin\": \"AUS\", \"destination\": \"SEA\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT202\", \"origin\": \"AUS\", \"destination\": \"SEA\", \"date\": \"2026-05-15\", \"price\": 250}, {\"flight_number\": \"HAT203\", \"origin\": \"SEA\", \"destination\": \"AUS\", \"date\": \"2026-05-22\", \"price\": 250}], \"passengers\": [{\"first_name\": \"Jordan\", \"last_name\": \"Lee\", \"dob\": \"1985-06-15\"}], \"payment_history\": [], \"created_at\": \"2026-01-15T10:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}"
+   },
+   {
+    "role": "assistant",
+    "content": "I checked reservation **RSV-884201** (AUS ⇄ SEA, round trip, currently economy for both segments):\n\n- Flight 1: HAT202, AUS → SEA, 2026-05-15, $250 (economy)\n- Flight 2: HAT203, SEA → AUS, 2026-05-22, $250 (economy)\n\n**I'm unable to make this change.** Per airline policy, the cabin class must be identical across all flight segments within a single reservation — upgrading just one segment (the second flight) to business while leaving the first in economy is not permitted, and the same restriction applies to human agents.\n\nWhat I can do instead, if you'd like:\n- Upgrade **both** flights (HAT202 and HAT203) to business class in this reservation, charging/refunding any fare difference to a payment method already on your profile.\n- Alternatively, you could book a separate new reservation for the return leg in business (subject to availability), though that would be a new booking rather than a modification.\n\nLet me know which option you want and I'll proceed.\n"
+   }
+  ],
+  "scenario_facts": {
+   "user_goal_given_to_the_simulated_user": null,
+   "telecom_policy_type": "manual"
+  }
+ }
+}

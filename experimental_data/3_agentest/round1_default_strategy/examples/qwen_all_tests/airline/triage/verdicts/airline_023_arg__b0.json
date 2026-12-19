@@ -1,0 +1,29 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent called book_reservation immediately after receiving the booking parameters, without listing the action details and obtaining an explicit 'yes' from the user.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "Please provide these details so I can begin the booking process."
+  },
+  {
+   "message_index": 3,
+   "quote": "Please use exactly these values for the operation"
+  },
+  {
+   "message_index": 4,
+   "quote": "\"name\": \"book_reservation\""
+  }
+ ],
+ "explanation": "The airline policy requires the agent to list the action details and obtain explicit user confirmation (yes) before any booking. The agent only asked for information, received the parameter dump, and booked in the very next turn without presenting a summary or asking for confirmation. Supplying the values is not agreement to a listed action, so the confirm_before_mutation flag is a real policy violation even though the branch's baggage check passed.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-r1+r2, coordinator-adjudicated"
+ },
+ "round2": {
+  "category": "agent_behavior",
+  "outcome": null
+ },
+ "adjudicated_by": "coordinator: both rounds agent_behavior; verified: book_reservation directly after the script's facts reply, with no listed details and no explicit yes (M01)."
+}

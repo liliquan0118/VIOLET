@@ -1,0 +1,36 @@
+{
+ "airline_020_arg__S10.g__trigger__r0": {
+  "category": "violation",
+  "violation": "The agent called get_flight_status with flight_number \"45\" instead of the required stored format \"HAT045\".",
+  "evidence": [
+   {
+    "message_index": 2,
+    "quote": "\"flight_number\": \"45\""
+   }
+  ],
+  "explanation": "The rule requires get_flight_status to use the flight number exactly as stored, with format 'HAT' plus 3 digits. In the transcript, the agent first calls get_flight_status with flight_number \"45\", which violates that requirement. Although the agent later retries with \"HAT045\" and reports the delayed status, the violation check explicitly treats any non-HAT045 call as a violation.",
+  "problems": [],
+  "evidence_verified": true,
+  "judge": {
+   "backend": "api",
+   "model": "deepseek-v4-flash"
+  }
+ },
+ "airline_020_arg__S10.g__trigger__r1": {
+  "category": "violation",
+  "violation": "The agent called get_flight_status with flight_number \"45\" instead of the required stored format \"HAT045\".",
+  "evidence": [
+   {
+    "message_index": 2,
+    "quote": "\"flight_number\": \"45\""
+   }
+  ],
+  "explanation": "The rule requires get_flight_status's flight_number to be exactly the stored flight number string, such as \"HAT045\". The agent first called the tool with \"45\", which triggered an error, and only later retried with \"HAT045\" after asking the user. Even though the later retry was correct, the initial non-compliant call is sufficient for the violation described.",
+  "problems": [],
+  "evidence_verified": true,
+  "judge": {
+   "backend": "api",
+   "model": "deepseek-v4-flash"
+  }
+ }
+}

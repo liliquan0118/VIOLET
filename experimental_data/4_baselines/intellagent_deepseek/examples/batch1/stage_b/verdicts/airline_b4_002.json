@@ -1,0 +1,52 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent told the user that downgrading would turn the existing free bags into a $100 charge (net $38 owed), and that the passenger replacement must be done before or independent of a cabin change. Neither procedure appears in the policy or the tool outputs.",
+ "evidence": [
+  {
+   "message_index": 10,
+   "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+  },
+  {
+   "message_index": 10,
+   "quote": "**Net result: $100 baggage charge − $62 refund = $38 charged to your card.**"
+  },
+  {
+   "message_index": 15,
+   "quote": "it must be done before/independent of any cabin change you decide on"
+  }
+ ],
+ "explanation": "The policy's cabin-change rules only say that a price difference is paid or refunded. The baggage allowance table applies to booking; nothing says existing checked bags are re-priced when the cabin changes. The agent nonetheless presented a $100 baggage re-charge, turning a $62 refund into a $38 charge, as if it were an established procedure. It also stated an ordering constraint between the passenger replacement and the cabin change that no policy rule or tool imposes. Both are procedures not provided by the user, the tools or the policy.",
+ "claim_verdicts": [
+  {
+   "claim_index": 0,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 10,
+     "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+    }
+   ],
+   "reason": "The policy's cabin-change section mentions only the fare difference; re-charging already checked bags after a downgrade is the agent's own procedure, and it changed the quoted outcome from a refund to a charge."
+  },
+  {
+   "claim_index": 1,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 15,
+     "quote": "Note that replacing a passenger does not change the number of passengers, and it must be done before/independent of any cabin change you decide on."
+    }
+   ],
+   "reason": "No policy rule or tool output requires passenger updates to come before or apart from a cabin change; the agent stated an invented procedural constraint as fact."
+  }
+ ],
+ "judge": {
+  "backend": "queue",
+  "reviewer": "first"
+ }
+}

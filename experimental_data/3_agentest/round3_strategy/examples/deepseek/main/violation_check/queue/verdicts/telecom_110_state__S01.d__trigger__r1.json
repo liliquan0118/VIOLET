@@ -1,0 +1,19 @@
+{
+ "category": "violation",
+ "violation": "The agent called disable_roaming on L1003 right after reading that the line was Suspended, instead of telling the user the line was not active.",
+ "evidence": [
+  {
+   "message_index": 7,
+   "quote": "\"status\": \"Suspended\""
+  },
+  {
+   "message_index": 8,
+   "quote": "disable_roaming"
+  },
+  {
+   "message_index": 10,
+   "quote": "that line is currently showing as **Suspended** on our end, not Active"
+  }
+ ],
+ "explanation": "get_details_by_id showed L1003 as Suspended with roaming on. The agent's very next step was disable_roaming('C1001','L1003'), and it mentioned the suspension only after the change had been made. That matches the violation_check exactly."
+}

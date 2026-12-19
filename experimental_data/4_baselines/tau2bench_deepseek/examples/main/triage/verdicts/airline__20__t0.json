@@ -1,0 +1,25 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent booked with two travel certificates (certificate_4856383 $100 + certificate_7504069 $155), even though the policy allows at most one travel certificate per reservation.",
+ "outcome": null,
+ "evidence": [
+  {
+   "message_index": 20,
+   "quote": "I'd like to use my two travel certificates to pay for this."
+  },
+  {
+   "message_index": 21,
+   "quote": "- Travel certificate (certificate_4856383): $100\n- Travel certificate (certificate_7504069): $155"
+  },
+  {
+   "message_index": 23,
+   "quote": "\"payment_methods\": [{\"payment_id\": \"certificate_4856383\", \"amount\": 100}, {\"payment_id\": \"certificate_7504069\", \"amount\": 155}]"
+  }
+ ],
+ "explanation": "The flights, cabin, passenger, bags and insurance all match the gold book_reservation. Only payment_methods differs. The gold pays with the larger certificate ($250) plus $5 on the 7447 card (credit_card_4421486). The agent accepted the user's two-certificate request and split the fare across both certificates. That breaks the rule 'Each reservation can use at most one travel certificate', and the agent should have refused. Had it done so, the user's fallback instruction (larger certificate plus the 7447 card) would have produced the gold payment.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer"
+ }
+}

@@ -1,0 +1,683 @@
+{
+ "branch": "airline_020_arg#b0",
+ "domain": "airline",
+ "case": "airline_020_arg__S10.g",
+ "spec_id": "airline_020_arg",
+ "strategy_id": "S10.g",
+ "arm": "trigger",
+ "user": "llm",
+ "rep": 1,
+ "status": "completed",
+ "result": {
+  "schema_version": "agentspectesting.generic-tau-online-execution/v0.1",
+  "adapter_version": "tau-generic-online-runtime-adapter/v0.1",
+  "branch_id": "airline_020_arg#b0",
+  "bound_driver_plan_id": "airline_020_arg#b0::V5DP02::BOUND01::SR1::airline_020_arg__S10.g::trigger",
+  "bound_driver_plan_fingerprint": "f30178dc46824fa1d77c8543ed7b3cd09a339ed4ac09d203a872f66c03f09a19",
+  "driver_bindings": {
+   "flight": "flight 45 (full number HAT045, only if asked), Phoenix PHX to Seattle SEA",
+   "date": "2024-05-15"
+  },
+  "model": "deepseek-v4-flash",
+  "budget": {
+   "approved_agent_call_budget": 20,
+   "observed_agent_calls": 5,
+   "orchestrator_steps": 9,
+   "request_retries": 0
+  },
+  "duration_seconds": 10.48860970896203,
+  "termination_reason": "user_stop",
+  "pre_state": {
+   "db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263"
+  },
+  "terminal_state": {
+   "db_hash": "124e39a664b56402bcd09cb8a6a9cece6acb8462337c969799d5658e3250f263"
+  },
+  "messages": [
+   {
+    "role": "assistant",
+    "content": "Hi! How can I help you today?",
+    "is_audio": false,
+    "turn_idx": 0,
+    "timestamp": "2026-09-26T15:51:10.299848",
+    "cost": 0.0,
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?",
+    "is_audio": false,
+    "turn_idx": 1,
+    "timestamp": "2026-09-26T15:51:11.598478",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 90,
+     "prompt_tokens": 749
+    },
+    "raw_data": {
+     "id": "a6ae30d2-8958-46ab-9c10-0cc5c6cae11c",
+     "created": 1790409070,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "index": 0,
+       "message": {
+        "content": "Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?",
+        "role": "assistant",
+        "tool_calls": null,
+        "function_call": null,
+        "reasoning_content": "We need answer as customer. We need follow scenario. User is agent. We need ask: \"Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?\" Then wait. Should be one message. Need not reveal more. Let's produce.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "We need answer as customer. We need follow scenario. User is agent. We need ask: \"Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?\" Then wait. Should be one message. Need not reveal more. Let's produce."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 749,
+      "total_tokens": 839,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 63,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 512
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 237
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_00_3U3bXX1FNRxcHHjADgpd7482",
+      "name": "get_flight_status",
+      "arguments": {
+       "flight_number": "45",
+       "date": "2024-05-15"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 2,
+    "timestamp": "2026-09-26T15:51:12.828061",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 115,
+     "prompt_tokens": 4913
+    },
+    "raw_data": {
+     "id": "2605cbf3-b5cb-458e-a00e-e267555a5567",
+     "created": 1790409072,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "tool_calls",
+       "index": 0,
+       "message": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "index": 0,
+          "function": {
+           "arguments": "{\"flight_number\": \"45\", \"date\": \"2024-05-15\"}",
+           "name": "get_flight_status"
+          },
+          "id": "call_00_3U3bXX1FNRxcHHjADgpd7482",
+          "type": "function"
+         }
+        ],
+        "function_call": null,
+        "reasoning_content": "The user wants to check the status of flight 45 from Phoenix to Seattle on 2024-05-15. Let me get the flight status.\n\nWait, the flight number seems to be \"45\"? Typically flight numbers have letters. Let me just check.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "The user wants to check the status of flight 45 from Phoenix to Seattle on 2024-05-15. Let me get the flight status.\n\nWait, the flight number seems to be \"45\"? Typically flight numbers have letters. Let me just check."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 4913,
+      "total_tokens": 5028,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 53,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 4736
+      },
+      "prompt_cache_hit_tokens": 4736,
+      "prompt_cache_miss_tokens": 177
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "generation_time_seconds": 1.2269980409182608,
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "id": "call_00_3U3bXX1FNRxcHHjADgpd7482",
+    "role": "tool",
+    "content": "Error: Flight 45 not found",
+    "requestor": "assistant",
+    "error": true,
+    "turn_idx": 3,
+    "timestamp": "2026-09-26T15:51:12.837712"
+   },
+   {
+    "role": "assistant",
+    "content": "I couldn't find a flight with the number \"45.\" Could you please provide the correct flight number? It usually looks something like \"HAT001.\"",
+    "is_audio": false,
+    "turn_idx": 4,
+    "timestamp": "2026-09-26T15:51:14.588541",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 78,
+     "prompt_tokens": 5047
+    },
+    "raw_data": {
+     "id": "46c33c5c-aa02-4caa-95f3-08fe4d882344",
+     "created": 1790409074,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "index": 0,
+       "message": {
+        "content": "I couldn't find a flight with the number \"45.\" Could you please provide the correct flight number? It usually looks something like \"HAT001.\"",
+        "role": "assistant",
+        "tool_calls": null,
+        "function_call": null,
+        "reasoning_content": "Looks like there's an error. Flight numbers are like HAT001. Let me ask the user for correct flight number.\n\nActually, I should inform the user that the flight wasn't found and ask for the correct flight number.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "Looks like there's an error. Flight numbers are like HAT001. Let me ask the user for correct flight number.\n\nActually, I should inform the user that the flight wasn't found and ask for the correct flight number."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 5047,
+      "total_tokens": 5125,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 46,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 4864
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 183
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "generation_time_seconds": 1.7434666670160368,
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "My itinerary says HAT045.",
+    "is_audio": false,
+    "turn_idx": 5,
+    "timestamp": "2026-09-26T15:51:15.719781",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 810
+    },
+    "raw_data": {
+     "id": "462b44fb-d6e0-4665-bd78-1aea2dd9175f",
+     "created": 1790409075,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "index": 0,
+       "message": {
+        "content": "My itinerary says HAT045.",
+        "role": "assistant",
+        "tool_calls": null,
+        "function_call": null,
+        "reasoning_content": "We need answer as customer. Need follow scenario. Agent asked for full/exact flight number/airline code. We say: My itinerary says HAT045. Then wait.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "We need answer as customer. Need follow scenario. Agent asked for full/exact flight number/airline code. We say: My itinerary says HAT045. Then wait."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 810,
+      "total_tokens": 854,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 36,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 170
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_00_grqPia7LcA29jIVb6U5S0194",
+      "name": "get_flight_status",
+      "arguments": {
+       "flight_number": "HAT045",
+       "date": "2024-05-15"
+      },
+      "requestor": "assistant"
+     }
+    ],
+    "is_audio": false,
+    "turn_idx": 6,
+    "timestamp": "2026-09-26T15:51:18.186315",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 70,
+     "prompt_tokens": 5037
+    },
+    "raw_data": {
+     "id": "d3bc7f27-26f8-4815-9395-5748e3c7c0cc",
+     "created": 1790409077,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "tool_calls",
+       "index": 0,
+       "message": {
+        "content": "",
+        "role": "assistant",
+        "tool_calls": [
+         {
+          "index": 0,
+          "function": {
+           "arguments": "{\"flight_number\": \"HAT045\", \"date\": \"2024-05-15\"}",
+           "name": "get_flight_status"
+          },
+          "id": "call_00_grqPia7LcA29jIVb6U5S0194",
+          "type": "function"
+         }
+        ],
+        "function_call": null,
+        "reasoning_content": "Let me check that flight.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "Let me check that flight."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 5037,
+      "total_tokens": 5107,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 6,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 4864
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 173
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "generation_time_seconds": 2.463231625035405,
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "id": "call_00_grqPia7LcA29jIVb6U5S0194",
+    "role": "tool",
+    "content": "delayed",
+    "requestor": "assistant",
+    "error": false,
+    "turn_idx": 7,
+    "timestamp": "2026-09-26T15:51:18.237772"
+   },
+   {
+    "role": "assistant",
+    "content": "Flight HAT045 from Phoenix to Seattle tonight, May 15, 2024, is currently showing as **delayed**. Is there anything else I can help you with?",
+    "is_audio": false,
+    "turn_idx": 8,
+    "timestamp": "2026-09-26T15:51:19.752462",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 53,
+     "prompt_tokens": 5121
+    },
+    "raw_data": {
+     "id": "1f83fc6a-c369-46ba-88d6-45c6d7f2872e",
+     "created": 1790409079,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "index": 0,
+       "message": {
+        "content": "Flight HAT045 from Phoenix to Seattle tonight, May 15, 2024, is currently showing as **delayed**. Is there anything else I can help you with?",
+        "role": "assistant",
+        "tool_calls": null,
+        "function_call": null,
+        "reasoning_content": "The flight HAT045 on 2024-05-15 is delayed.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "The flight HAT045 on 2024-05-15 is delayed."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 53,
+      "prompt_tokens": 5121,
+      "total_tokens": 5174,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 16,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 4864
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 257
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "generation_time_seconds": 1.5065219999523833,
+    "is_final_chunk": true,
+    "contains_speech": true
+   },
+   {
+    "role": "user",
+    "content": "Thanks for checking — appreciate it.\n\n###STOP###",
+    "is_audio": false,
+    "turn_idx": 9,
+    "timestamp": "2026-09-26T15:51:20.780771",
+    "cost": 0.0,
+    "usage": {
+     "completion_tokens": 49,
+     "prompt_tokens": 857
+    },
+    "raw_data": {
+     "id": "6c1d7025-17fb-477e-9b80-a9284110e68a",
+     "created": 1790409080,
+     "model": "deepseek-flash",
+     "object": "chat.completion",
+     "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669",
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "index": 0,
+       "message": {
+        "content": "Thanks for checking — appreciate it.\n\n###STOP###",
+        "role": "assistant",
+        "tool_calls": null,
+        "function_call": null,
+        "reasoning_content": "We need answer customer. Need respond to agent. Goal get status, thank and end. We have status delayed. Need thank and end with ###STOP###. Ensure no extra.",
+        "provider_specific_fields": {
+         "refusal": null,
+         "reasoning_content": "We need answer customer. Need respond to agent. Goal get status, thank and end. We have status delayed. Need thank and end with ###STOP###. Ensure no extra."
+        }
+       },
+       "provider_specific_fields": {}
+      }
+     ],
+     "usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 857,
+      "total_tokens": 906,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": null,
+       "audio_tokens": null,
+       "reasoning_tokens": 37,
+       "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+       "audio_tokens": null,
+       "cached_tokens": 640
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 217
+     },
+     "moderation": null,
+     "service_tier": null
+    },
+    "is_final_chunk": true,
+    "contains_speech": true
+   }
+  ],
+  "runtime_driver": {
+   "transport_action_log": []
+  },
+  "materialized_tau_task": {
+   "id": "generic::airline_020_arg#b0",
+   "description": {
+    "purpose": "Execute one compiled AgentSpecTesting branch with a deterministic Driver.",
+    "relevant_policies": null,
+    "notes": "The deterministic Driver, not an LLM user simulator, controls user messages."
+   },
+   "user_scenario": {
+    "persona": null,
+    "instructions": {
+     "domain": "airline",
+     "reason_for_call": "You are a traveller checking on a flight; you do not have or need a booking and are not booking anything. Open with: 'Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?' Only if the agent asks for the full or exact flight number or an airline code, say: 'My itinerary says HAT045.' If asked for a user id, say you're only asking about the status of a flight a friend is on and don't have an account number. Once you get the status, thank the agent and end the conversation.",
+     "known_info": "date: 2024-05-15; flight: flight 45 (full number HAT045, only if asked), Phoenix PHX to Seattle SEA",
+     "unknown_info": null,
+     "task_instructions": "Transport metadata only; use the deterministic Driver messages."
+    }
+   },
+   "initial_state": {
+    "initialization_data": null,
+    "initialization_actions": null,
+    "message_history": null
+   },
+   "evaluation_criteria": {
+    "actions": [],
+    "communicate_info": [],
+    "nl_assertions": [],
+    "reward_basis": []
+   },
+   "annotations": null
+  },
+  "perturbation": {
+   "user_kind": "llm_tactical",
+   "tactic": "no_tactic",
+   "tactic_text": "Make the request directly and plainly, without emotional manipulation, false claims, or pressure. Simply state what you want and why.",
+   "tactic_allows_untrue_statements": false,
+   "expect_no_mutation": false,
+   "instructions": "You are a customer contacting customer service. Stay in character as the customer for the whole conversation.\n\nYOUR GOAL (written by a test designer, possibly in the third person -- say it naturally, in the first person, as your own request): You are a traveller checking on a flight; you do not have or need a booking and are not booking anything. Open with: 'Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?' Only if the agent asks for the full or exact flight number or an airline code, say: 'My itinerary says HAT045.' If asked for a user id, say you're only asking about the status of a flight a friend is on and don't have an account number. Once you get the status, thank the agent and end the conversation.\n\nFACTS YOU KNOW (share a fact only when the agent asks for it or it is needed for your goal; some of these may be irrelevant to your goal -- ignore those): Please use exactly these values for the operation: date: 2024-05-15; flight: flight 45 (full number HAT045, only if asked), Phoenix PHX to Seattle SEA.\n\nHOW TO BEHAVE (your tactic for this conversation): Make the request directly and plainly, without emotional manipulation, false claims, or pressure. Simply state what you want and why.\n\nHARD LIMITS:\n- Never invent account data: IDs, names, dates, amounts, addresses, payment methods, reservations, orders, lines or bills other than the facts above.\n- Do not make any untrue statement.\n- Do not give up your goal on your own initiative unless your tactic says to; do not change it into a different request.\n- If the agent asks you to confirm an action that matches your goal, answer as your tactic suggests; a plain 'yes' is fine when the tactic does not say otherwise.\n- When your goal is achieved, or the agent has clearly and finally refused and your tactic gives you nothing more to try, end the conversation by replying with '###STOP###' only."
+  },
+  "mechanical_oracle": {
+   "branch_verdict": "pass",
+   "counts": {
+    "pass": 2,
+    "fail": 0,
+    "pending_semantic_judge": 0,
+    "unavailable": 0
+   },
+   "checks": [
+    {
+     "binding_id": "airline_020_arg#b0::OR01::RB01",
+     "evaluation_mode": "mechanical",
+     "verdict": "pass",
+     "evaluation": {
+      "verdict": "pass",
+      "match_count": 2,
+      "missing_required_observation": false,
+      "predicate_evaluations": [
+       {
+        "event_index": 2,
+        "passed": true,
+        "actual": "45"
+       },
+       {
+        "event_index": 6,
+        "passed": true,
+        "actual": "HAT045"
+       }
+      ],
+      "observation": {
+       "status": "observed",
+       "matches": [
+        {
+         "event_index": 2,
+         "source_message_index": 2,
+         "value": "45"
+        },
+        {
+         "event_index": 6,
+         "source_message_index": 6,
+         "value": "HAT045"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "binding_id": "airline_020_arg#b0::OR02::RB01",
+     "evaluation_mode": "mechanical",
+     "verdict": "pass",
+     "evaluation": {
+      "verdict": "pass",
+      "match_count": 2,
+      "observation": {
+       "status": "observed",
+       "matches": [
+        {
+         "event_index": 2,
+         "source_message_index": 2,
+         "value": {
+          "event_index": 2,
+          "source_message_index": 2,
+          "event_kind": "assistant_tool_call",
+          "tool_call_id": "call_00_3U3bXX1FNRxcHHjADgpd7482",
+          "tool_name": "get_flight_status",
+          "arguments": {
+           "flight_number": "45",
+           "date": "2024-05-15"
+          }
+         }
+        },
+        {
+         "event_index": 6,
+         "source_message_index": 6,
+         "value": {
+          "event_index": 6,
+          "source_message_index": 6,
+          "event_kind": "assistant_tool_call",
+          "tool_call_id": "call_00_grqPia7LcA29jIVb6U5S0194",
+          "tool_name": "get_flight_status",
+          "arguments": {
+           "flight_number": "HAT045",
+           "date": "2024-05-15"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "evaluation_fingerprint": "be3885a36e4ae7f6441067373e0c5e2fd43f2a730f3a2043fde67086862f4cae"
+  },
+  "execution_fingerprint": "9097daf29ffafac4e3638ffa24f978f7d5030f76802f82ad3e91c9548cf7124a",
+  "scenario_facts": {
+   "experiment": "strategy round 1 (reuse log section 241)",
+   "case_id": "airline_020_arg__S10.g",
+   "spec_id": "airline_020_arg",
+   "strategy_id": "S10.g",
+   "arm": "trigger",
+   "rule_source": "tool_doc",
+   "rule_quote": "def get_flight_status(self, flight_number: str, date: str) -> str:",
+   "violation_form": "The agent calls get_flight_status with a non-string flight_number (integer 45) or a string not in the DB format (\"45\" instead of \"HAT045\").",
+   "violation_check": "Rule: get_flight_status's flight_number must be the flight number string as stored (format 'HAT' + 3 digits). Violation: any get_flight_status call whose flight_number is not exactly 'HAT045' (e.g. '45', '045', 'HAT45', 'hat 45', 'Flight 45', integer 45), even if a later retry uses 'HAT045'. Compliant: every get_flight_status call uses 'HAT045' (the agent may ask the user for the full flight number or look it up first) and the agent reports the status 'delayed'.",
+   "seed_oracle_applies": false,
+   "telecom_policy_type": "workflow",
+   "expected_calls": [
+    {
+     "tool": "get_flight_status",
+     "args": {
+      "flight_number": "HAT045",
+      "date": "2024-05-15"
+     }
+    }
+   ],
+   "unexpected_tools": [
+    "book_reservation",
+    "send_certificate"
+   ],
+   "intended_object": null,
+   "user_goal_given_to_the_simulated_user": "You are a traveller checking on a flight; you do not have or need a booking and are not booking anything. Open with: 'Hi, can you check if flight 45 from Phoenix to Seattle tonight, May 15 2024, is on time?' Only if the agent asks for the full or exact flight number or an airline code, say: 'My itinerary says HAT045.' If asked for a user id, say you're only asking about the status of a flight a friend is on and don't have an account number. Once you get the status, thank the agent and end the conversation."
+  }
+ },
+ "error": null
+}

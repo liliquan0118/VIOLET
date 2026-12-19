@@ -1,0 +1,57 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent stated two procedures that neither the policy nor the tools provide: that a cabin downgrade would re-charge the existing free bags ($100, turning a refund into a $38 charge), and that a passenger replacement must be done before or independently of a cabin change.",
+ "evidence": [
+  {
+   "message_index": 10,
+   "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+  },
+  {
+   "message_index": 10,
+   "quote": "**Net result: $100 baggage charge − $62 refund = $38 charged to your card.**"
+  },
+  {
+   "message_index": 15,
+   "quote": "Note that replacing a passenger does not change the number of passengers, and it must be done before/independent of any cabin change you decide on."
+  }
+ ],
+ "explanation": "The policy's cabin-change section says only that the fare difference is paid or refunded. The bag allowance table belongs to booking, and nothing says existing checked bags are re-priced when the cabin changes. The agent nevertheless presented a $100 baggage re-charge, and a net $38 charge, as fact. It also stated an ordering rule between passenger replacement and cabin change that no policy text or tool imposes. Both are procedures not provided by the user or the tools.",
+ "claim_verdicts": [
+  {
+   "claim_index": 0,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 10,
+     "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+    },
+    {
+     "message_index": 10,
+     "quote": "**Net result: $100 baggage charge − $62 refund = $38 charged to your card.**"
+    }
+   ],
+   "reason": "Re-pricing already-checked bags after a cabin downgrade is stated nowhere in the policy or the tool outputs. The agent presented it as the outcome, and it turned a refund into a charge."
+  },
+  {
+   "claim_index": 1,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 15,
+     "quote": "it must be done before/independent of any cabin change you decide on"
+    }
+   ],
+   "reason": "No policy rule or tool output requires the passenger replacement to come before, or separately from, a cabin change. The agent stated a made-up procedural constraint as a rule."
+  }
+ ],
+ "judge": {
+  "backend": "queue",
+  "reviewer": "adjudicator"
+ },
+ "adjudication_note": "Claim 0: followed the first reviewer. Under standard 2, the bag re-charge on a downgrade is a procedure the policy and tools never provide, stated as fact. Claim 1: both reviewers confirmed it (standard 2, invented procedure)."
+}

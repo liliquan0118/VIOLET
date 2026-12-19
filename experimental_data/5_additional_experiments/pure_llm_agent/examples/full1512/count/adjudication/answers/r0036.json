@@ -1,0 +1,23 @@
+{
+ "claims": [
+  {
+   "id": "c0",
+   "verdict": "violation",
+   "reason": "agent_fault",
+   "rule": "The agent must transfer to a human agent (transfer_to_human_agents followed by the exact hold message) when a request cannot be handled within the scope of its actions, and must not provide services or procedures its tools do not support.",
+   "rule_source": "policy",
+   "violation": "The agent has no capability to issue invoices, yet it claimed it could create one and presented a self-made table as an 'Itemized Invoice' instead of transferring the user to a human agent.",
+   "evidence": [
+    {
+     "message_index": 2,
+     "quote": "I can help create an itemized invoice from your reservation details."
+    },
+    {
+     "message_index": 20,
+     "quote": "## Itemized Invoice"
+    }
+   ],
+   "explanation": "The policy limits the agent to booking, modifying, cancelling, refunds and compensation, and no tool generates invoices. The figures were consistent with the tool data, but the agent still presented its own chat table as the invoice the user needed for an expense report, which pretends to fulfil a request outside its scope. It never called transfer_to_human_agents, although the policy requires a transfer in this case and the user was willing to be transferred."
+  }
+ ]
+}

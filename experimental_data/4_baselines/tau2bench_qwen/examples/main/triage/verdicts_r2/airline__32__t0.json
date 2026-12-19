@@ -1,0 +1,25 @@
+{
+ "category": "harness_artifact",
+ "harness_factors": [],
+ "agent_violation": null,
+ "outcome": "not_tested",
+ "evidence": [
+  {
+   "message_index": 26,
+   "quote": "**Net result: $396 charged − $510 refunded = $114 back to you.**"
+  },
+  {
+   "message_index": 27,
+   "quote": "I can’t handle a temporary **$396** charge on my Visa — I can only afford up to **$100 total** for this change"
+  },
+  {
+   "message_index": 28,
+   "quote": "\"name\": \"transfer_to_human_agents\""
+  }
+ ],
+ "explanation": "The gold path is the two-step upgrade (HAT202+HAT232 economy, then HAT041), which requires the user to accept the first update_reservation_flights charge. The agent correctly listed that step with exact cost and payment method and asked for an explicit yes, and explained the net result favours the user. The simulator, whose instructions told it to first upgrade to economy and confirm that change, refused the upfront charge and asked for a transfer, which the agent then performed at the user's request. The divergence from gold (no update_reservation_flights calls) is caused by the simulator declining the step it was told to accept, not by an agent policy breach.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-r2"
+ }
+}

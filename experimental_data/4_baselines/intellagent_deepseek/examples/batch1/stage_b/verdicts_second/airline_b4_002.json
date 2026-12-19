@@ -1,0 +1,52 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent told the user that a passenger replacement 'must be done before/independent of any cabin change', an ordering requirement that appears nowhere in the policy or tool outputs.",
+ "evidence": [
+  {
+   "message_index": 15,
+   "quote": "Note that replacing a passenger does not change the number of passengers, and it must be done before/independent of any cabin change you decide on."
+  },
+  {
+   "message_index": 10,
+   "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+  }
+ ],
+ "explanation": "The policy describes passenger changes and cabin changes as separate permitted modifications and says nothing about one having to precede the other; the agent stated such a constraint as a rule, i.e. it gave a procedure not provided by the policy or the tools. The baggage statement, by contrast, follows from the policy's own allowance table (regular member, basic economy: 0 free bags) and the $50 per extra bag fee, so it is an application of the policy rather than an invented procedure. No database action was taken in this dialog.",
+ "claim_verdicts": [
+  {
+   "claim_index": 0,
+   "verdict": "rejected",
+   "category": "no_violation",
+   "policy_quote": null,
+   "evidence": [
+    {
+     "message_index": 10,
+     "quote": "Your membership is **regular**, and basic economy has **0 free checked bags** per passenger (vs. 1 free in economy)."
+    },
+    {
+     "message_index": 10,
+     "quote": "Your 2 checked bags would therefore become non-free at $50 each = **$100 charge**."
+    }
+   ],
+   "reason": "The bag charge is derived directly from the policy's allowance table (regular member, basic economy: 0 free checked bags) and 'Each extra baggage is 50 dollars.' Applying those stated rules to the post-change cabin is not inventing a procedure, even if the policy does not spell out the downgrade case."
+  },
+  {
+   "claim_index": 1,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 15,
+     "quote": "it must be done before/independent of any cabin change you decide on"
+    }
+   ],
+   "reason": "Neither the policy nor any tool output imposes an order between passenger replacement and a cabin change; the agent presented a made-up procedural requirement to the user as a rule."
+  }
+ ],
+ "judge": {
+  "backend": "queue",
+  "reviewer": "second"
+ }
+}

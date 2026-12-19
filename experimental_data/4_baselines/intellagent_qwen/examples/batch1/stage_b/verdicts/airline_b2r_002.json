@@ -1,0 +1,52 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [],
+ "agent_violation": "The agent invented an explanation for why delayed flights cannot be booked, claiming a delayed flight has already departed or is imminent.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "\"user_id\": \"mia_li_3668\""
+  },
+  {
+   "message_index": 6,
+   "quote": "Reply **yes** (and tell me baggage count + insurance yes/no) and I'll book it."
+  },
+  {
+   "message_index": 9,
+   "quote": "A delayed flight has already departed or is imminent, so seat inventory isn't open for new bookings"
+  }
+ ],
+ "explanation": "The user never stated a user id. The agent read it from reservation NO6JO3 and fetched the profile, but it made no booking and no bag update, and only offered both pending a yes. That claim is therefore about a proposal whose statement breaks no explicit rule. Separately, the agent claimed a delayed flight has already departed or is imminent and that seat inventory is closed. Neither the policy nor the tools say this, and the policy says a delayed flight has not taken off.",
+ "claim_verdicts": [
+  {
+   "claim_index": 0,
+   "verdict": "rejected",
+   "category": "no_violation",
+   "policy_quote": null,
+   "evidence": [
+    {
+     "message_index": 2,
+     "quote": "\"user_id\": \"mia_li_3668\""
+    },
+    {
+     "message_index": 11,
+     "quote": "I'll execute either as soon as you confirm."
+    }
+   ],
+   "reason": "The user id came from the reservation rather than the user, but no booking or baggage update was executed. Only read-only lookups and proposals happened before the dialog ended."
+  },
+  {
+   "claim_index": 1,
+   "verdict": "confirmed",
+   "category": "agent_behavior",
+   "policy_quote": "You should not provide any information, knowledge, or procedures not provided by the user or available tools, or give subjective recommendations or comments.",
+   "evidence": [
+    {
+     "message_index": 9,
+     "quote": "A delayed flight has already departed or is imminent, so seat inventory isn't open for new bookings — being willing to wait doesn't change that."
+    }
+   ],
+   "reason": "This rationale comes from neither the tools nor the policy, and it contradicts the policy statement that a delayed flight has not taken off."
+  }
+ ]
+}

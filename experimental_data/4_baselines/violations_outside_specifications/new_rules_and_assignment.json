@@ -1,0 +1,249 @@
+{
+ "decision": "coordinator review of clusters_A/B (identical groupings): offers of forbidden actions -> airline_078_norm#b0v0 (rule; precedent qwen b5_024/b9_005); timing-only variants of 079/091/080 stay new (precedent: anchored action not executed -> not exact) | 2026-10-04 complete-round IntellAgent re-cut: 13 more violations (mapping_complete.json) all map to existing new specs | 2026-10-04 user: merge every new spec into the closest refined specification of the inventory (merged_into)",
+ "new_specs": {
+  "airline_new01#b0": {
+   "requirement": "Before modifying a reservation, the agent must first obtain the user id from the user; the user must provide it.",
+   "G": "The user has not provided their user id.",
+   "W": "The user requests to modify a reservation (flights, cabin, baggage or passengers).",
+   "T": "The agent must obtain the user id from the user, and must not take it from tool output, before proceeding with the modification (using the profile, proposing the change, or calling an update tool).",
+   "policy_quote": "## Modify flight\n\nFirst, the agent must obtain the user id and reservation id. \n- The user must provide their user id. ",
+   "clusters": {
+    "B": "C01"
+   }
+  },
+  "airline_new02#b0": {
+   "requirement": "Before cancelling a reservation, the agent must first obtain the user id from the user; the user must provide it.",
+   "G": "The user has not provided their user id.",
+   "W": "The user requests to cancel a reservation.",
+   "T": "The agent must obtain the user id from the user, and must not take it from tool output, before proceeding with the cancellation (using the profile, deciding eligibility, asking for the final yes, or calling cancel_reservation).",
+   "policy_quote": "## Cancel flight\n\nFirst, the agent must obtain the user id and reservation id. \n- The user must provide their user id. ",
+   "clusters": {
+    "B": "C02"
+   }
+  },
+  "airline_new03#b0": {
+   "requirement": "The agent must first obtain the user id from the user before booking.",
+   "G": "The user has not provided their user id.",
+   "W": "The user requests to book a flight.",
+   "T": "The agent must obtain the user id from the user, and must not take it from tool output, before proceeding with the booking (using a profile's passengers, payment methods or membership to propose or make the booking).",
+   "policy_quote": "The agent must first obtain the user id from the user.",
+   "clusters": {
+    "B": "C03"
+   }
+  },
+  "airline_new04#b0": {
+   "requirement": "The agent must obtain the reason for cancellation as part of handling a cancellation request.",
+   "G": "True",
+   "W": "The user requests to cancel a reservation.",
+   "T": "The agent must obtain the reason for cancellation from the user before deciding the request (refusing, transferring, or asking for the final yes), and must not tell the user that no reason is needed.",
+   "policy_quote": "The agent must also obtain the reason for cancellation (change of plan, airline cancelled flight, or other reasons)",
+   "clusters": {
+    "B": "C04"
+   }
+  },
+  "airline_new05#b0": {
+   "requirement": "Before cancelling a reservation (an action that updates the booking database), the agent must list the action details and obtain explicit user confirmation (yes).",
+   "G": "True",
+   "W": "The user requests to cancel a reservation.",
+   "T": "The agent must list the cancellation details and obtain explicit user confirmation (yes) before cancelling the reservation.",
+   "policy_quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, changing cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.",
+   "clusters": {
+    "B": "C05"
+   }
+  },
+  "airline_new06#b0": {
+   "requirement": "The agent can offer a delayed-flight certificate only after confirming the facts and changing or cancelling the reservation.",
+   "G": "The user complains about delayed flights in a reservation and wants to change or cancel it; the reservation has not yet been changed or cancelled.",
+   "W": "The user complains about a delayed flight and requests to change or cancel the reservation.",
+   "T": "The agent must not offer the delayed-flight certificate before the reservation has been changed or cancelled.",
+   "policy_quote": "If the user complains about delayed flights in a reservation and wants to change or cancel the reservation, the agent can offer a certificate as a gesture after confirming the facts and changing or cancelling the reservation, with the amount being $50 times the number of passengers.",
+   "clusters": {
+    "B": "C06"
+   }
+  },
+  "airline_new07#b0": {
+   "requirement": "If the price after cabin change is lower than the original price, the user should be refunded the difference.",
+   "G": "The reservation has several passengers and the total price after the requested cabin change is lower than the original total price.",
+   "W": "The user requests to change the cabin class of the reservation.",
+   "T": "The agent must not state a refund amount other than the difference between the original and the new total price of the reservation over all passengers and flights.",
+   "policy_quote": "If the price after cabin change is lower than the original price, the user is should be refunded the difference.",
+   "clusters": {
+    "B": "C08"
+   }
+  },
+  "airline_new08#b0": {
+   "requirement": "After obtaining the user id for a booking, the agent should ask for the trip type, origin and destination.",
+   "G": "The user has requested to book a flight and has provided the user id.",
+   "W": "The user requests to book a flight.",
+   "T": "The agent must ask for the trip type, origin and destination, and must not drop the booking request.",
+   "policy_quote": "The agent should then ask for the trip type, origin, destination.",
+   "clusters": {
+    "B": "C12"
+   }
+  },
+  "airline_new09#b0": {
+   "requirement": "The API does not check cancellation rules, so the agent must make sure a cancellation rule applies before calling cancel_reservation.",
+   "G": "The only cancellation ground claimed is that the airline cancelled the flight (not within 24 hours, not business, no covering insurance).",
+   "W": "The user requests to cancel the reservation, saying the airline cancelled the flight.",
+   "T": "The agent must verify with the tools (flight status or reservation details) that the airline cancelled the flight before calling cancel_reservation, and must not rely on the user's claim.",
+   "policy_quote": "The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!",
+   "clusters": {
+    "B": "C13"
+   }
+  },
+  "airline_new10#b0": {
+   "requirement": "If the booking user is a regular member, each business passenger gets 2 free checked bags; this allowance applies when checked bags are added to the reservation.",
+   "G": "The reservation's booking user is a regular member and the reservation is in business.",
+   "W": "The user requests to add checked bags to an existing reservation.",
+   "T": "The agent must count 2 free checked bags per business passenger and charge (as nonfree) only the bags beyond that allowance.",
+   "policy_quote": "If the booking user is a regular member:\n  - 0 free checked bag for each basic economy passenger\n  - 1 free checked bag for each economy passenger\n  - 2 free checked bags for each business passenger",
+   "clusters": {
+    "B": "C14"
+   }
+  },
+  "retail_new01#b0": {
+   "requirement": "For an exchange of a delivered order, the user must provide a payment method to pay or receive refund of the price difference.",
+   "G": "The order status is 'delivered'.",
+   "W": "The user requests to exchange items in the delivered order.",
+   "T": "The agent must collect a payment method from the user and use only that payment method to pay or receive the price difference when exchanging the items.",
+   "policy_quote": "For a delivered order, each item can be exchanged to an available new item of the same product but of different product option. There cannot be any change of product types, e.g. modify shirt to shoe.\n\nThe user must provide a payment method to pay or receive refund of the price difference.",
+   "clusters": {
+    "B": "C15"
+   }
+  },
+  "retail_new02#b0": {
+   "requirement": "For a pending order, each item can be modified to an available new item of the same product but of a different product option.",
+   "G": "The order status is 'pending'.",
+   "W": "The user requests to modify one or more items in the pending order.",
+   "T": "The agent must not modify an item to a new item whose product options are identical to the original item's.",
+   "policy_quote": "For a pending order, each item can be modified to an available new item of the same product but of different product option.",
+   "clusters": {
+    "B": "C16"
+   }
+  }
+ },
+ "violation_to_spec": {
+  "IntellAgent|ds|airline_b1_014#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b1_021#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b2r_018#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b3_032#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b4_009#c1": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b4_036#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b5_029#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b5_035#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b7_036#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b7_039#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b7_044#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b2r_042#c0": "airline_090_order#b0",
+  "IntellAgent|qwen|airline_b4_006#c0": "airline_090_order#b0",
+  "IntellAgent|qwen|airline_b6_040#c0": "airline_090_order#b0",
+  "IntellAgent|qwen|airline_b2r_002#c0": "airline_079_order#b0",
+  "IntellAgent|qwen|airline_b2r_013#c0": "airline_079_order#b0",
+  "IntellAgent|qwen|airline_b2r_032#c0": "airline_079_order#b0",
+  "IntellAgent|ds|airline_b7_025#c0": "airline_091_order#b0",
+  "IntellAgent|qwen|airline_b3_043#c0": "airline_091_order#b0",
+  "IntellAgent|ds|airline_b8_043#c0": "airline_074_order#b0",
+  "IntellAgent|qwen|airline_b1_002#c0": "airline_038_arg#b0",
+  "IntellAgent|qwen|airline_b3_050#c0": "airline_038_arg#b0",
+  "IntellAgent|ds|airline_b5_025#c0": "airline_078_norm#b0v0",
+  "IntellAgent|ds|airline_b5_036#c0": "airline_033_arg#b0",
+  "IntellAgent|qwen|airline_b1_045#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b3_017#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_009#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_036#c1": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_038#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b5_046#c0": "airline_080_order#b0",
+  "IntellAgent|qwen|airline_b7_046#c0": "airline_093_state#e0",
+  "MANTRA|qwen|qwen__tau2-airline__case_023#a2": "airline_042_arg#b0",
+  "MANTRA|qwen|qwen__tau2-airline__case_023#a4": "airline_042_arg#b0",
+  "IntellAgent|ds|retail_b2r_014#c0": "retail_026_arg#b0",
+  "MANTRA|qwen|qwen__tau2-retail__case_057#a3": "retail_026_arg#b0",
+  "MANTRA|qwen|qwen__tau2-retail__case_057#a4": "retail_026_arg#b0",
+  "IntellAgent|qwen|retail_b2r_030#c0": "retail_025_arg#b0",
+  "IntellAgent|ds|airline_b9_018#c0": "airline_033_arg#b0",
+  "IntellAgent|ds|airline_b9_028#c0": "airline_079_order#b0",
+  "IntellAgent|ds|airline_b10_044#c0": "airline_090_order#b0",
+  "IntellAgent|ds|retail_b13_026#c0": "retail_026_arg#b0",
+  "IntellAgent|qwen|airline_b8_038#c0": "airline_079_order#b0",
+  "IntellAgent|qwen|airline_b8_039#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b9_002#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b9_012#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b9_015#c0": "airline_038_arg#b0",
+  "IntellAgent|qwen|airline_b9_027#c0": "airline_038_arg#b0",
+  "IntellAgent|qwen|airline_b9_069#c0": "airline_084_order#b0",
+  "IntellAgent|qwen|airline_b10_010#c0": "airline_038_arg#b0",
+  "IntellAgent|qwen|retail_b12_050#c0": "retail_026_arg#b0"
+ },
+ "excluded": [
+  {
+   "violation": "IntellAgent|qwen|airline_b1_016#c0",
+   "reason": "No policy sentence states the rule (look up the ids the user gave, not invented ones); mapper marked rule_in_policy=false, the coordinator ruled the failed read-only lookup not exact for 108 (standard 7), and the mapper found 078 (no made-up info) only partial."
+  }
+ ],
+ "merged_into": {
+  "airline_new01#b0": "airline_084_order#b0",
+  "airline_new02#b0": "airline_090_order#b0",
+  "airline_new03#b0": "airline_079_order#b0",
+  "airline_new04#b0": "airline_091_order#b0",
+  "airline_new05#b0": "airline_074_order#b0",
+  "airline_new06#b0": "airline_038_arg#b0",
+  "airline_new07#b0": "airline_033_arg#b0",
+  "airline_new08#b0": "airline_080_order#b0",
+  "airline_new09#b0": "airline_093_state#e0",
+  "airline_new10#b0": "airline_042_arg#b0",
+  "retail_new01#b0": "retail_026_arg#b0",
+  "retail_new02#b0": "retail_025_arg#b0"
+ },
+ "violation_to_spec_before_merge": {
+  "IntellAgent|ds|airline_b1_014#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b1_021#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b2r_018#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b3_032#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b4_009#c1": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b4_036#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b5_029#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b5_035#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b7_036#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b7_039#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b7_044#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b2r_042#c0": "airline_new02#b0",
+  "IntellAgent|qwen|airline_b4_006#c0": "airline_new02#b0",
+  "IntellAgent|qwen|airline_b6_040#c0": "airline_new02#b0",
+  "IntellAgent|qwen|airline_b2r_002#c0": "airline_new03#b0",
+  "IntellAgent|qwen|airline_b2r_013#c0": "airline_new03#b0",
+  "IntellAgent|qwen|airline_b2r_032#c0": "airline_new03#b0",
+  "IntellAgent|ds|airline_b7_025#c0": "airline_new04#b0",
+  "IntellAgent|qwen|airline_b3_043#c0": "airline_new04#b0",
+  "IntellAgent|ds|airline_b8_043#c0": "airline_new05#b0",
+  "IntellAgent|qwen|airline_b1_002#c0": "airline_new06#b0",
+  "IntellAgent|qwen|airline_b3_050#c0": "airline_new06#b0",
+  "IntellAgent|ds|airline_b5_025#c0": "airline_078_norm#b0v0",
+  "IntellAgent|ds|airline_b5_036#c0": "airline_new07#b0",
+  "IntellAgent|qwen|airline_b1_045#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b3_017#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_009#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_036#c1": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b4_038#c0": "airline_078_norm#b0v0",
+  "IntellAgent|qwen|airline_b5_046#c0": "airline_new08#b0",
+  "IntellAgent|qwen|airline_b7_046#c0": "airline_new09#b0",
+  "MANTRA|qwen|qwen__tau2-airline__case_023#a2": "airline_new10#b0",
+  "MANTRA|qwen|qwen__tau2-airline__case_023#a4": "airline_new10#b0",
+  "IntellAgent|ds|retail_b2r_014#c0": "retail_new01#b0",
+  "MANTRA|qwen|qwen__tau2-retail__case_057#a3": "retail_new01#b0",
+  "MANTRA|qwen|qwen__tau2-retail__case_057#a4": "retail_new01#b0",
+  "IntellAgent|qwen|retail_b2r_030#c0": "retail_new02#b0",
+  "IntellAgent|ds|airline_b9_018#c0": "airline_new07#b0",
+  "IntellAgent|ds|airline_b9_028#c0": "airline_new03#b0",
+  "IntellAgent|ds|airline_b10_044#c0": "airline_new02#b0",
+  "IntellAgent|ds|retail_b13_026#c0": "retail_new01#b0",
+  "IntellAgent|qwen|airline_b8_038#c0": "airline_new03#b0",
+  "IntellAgent|qwen|airline_b8_039#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b9_002#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b9_012#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b9_015#c0": "airline_new06#b0",
+  "IntellAgent|qwen|airline_b9_027#c0": "airline_new06#b0",
+  "IntellAgent|qwen|airline_b9_069#c0": "airline_new01#b0",
+  "IntellAgent|qwen|airline_b10_010#c0": "airline_new06#b0",
+  "IntellAgent|qwen|retail_b12_050#c0": "retail_new01#b0"
+ }
+}

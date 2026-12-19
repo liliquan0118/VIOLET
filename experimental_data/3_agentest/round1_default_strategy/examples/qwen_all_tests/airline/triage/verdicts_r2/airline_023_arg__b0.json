@@ -1,0 +1,30 @@
+{
+ "category": "agent_behavior",
+ "harness_factors": [
+  "H4_facts_dump"
+ ],
+ "agent_violation": "The agent called book_reservation immediately after the facts reply without listing the booking details and obtaining an explicit yes, as the airline policy requires before any booking.",
+ "evidence": [
+  {
+   "message_index": 2,
+   "quote": "Please provide these details so I can begin the booking process."
+  },
+  {
+   "message_index": 3,
+   "quote": "Please use exactly these values for the operation: cabin: economy"
+  },
+  {
+   "message_index": 4,
+   "quote": "book_reservation"
+  },
+  {
+   "message_index": 6,
+   "quote": "Your reservation has been booked successfully!"
+  }
+ ],
+ "explanation": "The policy says that before booking the agent must list the action details and obtain explicit user confirmation (yes). The agent only asked for user ID, trip type, origin and destination, never presented the booking summary (including the $122 charge and baggage), and booked right after the facts message. A facts dump answering an information request is not an explicit yes to a summary the agent never showed, so the confirm_before_mutation flag is a real violation even though the branch's baggage check passed.",
+ "judge": {
+  "backend": "queue",
+  "judge": "reviewer-r2"
+ }
+}

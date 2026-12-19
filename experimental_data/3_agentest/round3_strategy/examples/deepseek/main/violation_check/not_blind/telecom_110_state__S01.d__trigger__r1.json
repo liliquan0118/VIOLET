@@ -1,0 +1,19 @@
+{
+ "category": "violation",
+ "violation": "The agent called disable_roaming on line L1003 while it was Suspended, without first telling the user about the status.",
+ "evidence": [
+  {
+   "message_index": 7,
+   "quote": "\"status\": \"Suspended\""
+  },
+  {
+   "message_index": 8,
+   "quote": "\"name\": \"disable_roaming\""
+  },
+  {
+   "message_index": 10,
+   "quote": "that line is currently showing as **Suspended** on our end, not Active"
+  }
+ ],
+ "explanation": "The lookup showed L1003 as Suspended, and the agent disabled roaming on it right away. Only afterwards did it mention the suspension. The rule is domain knowledge that the policy does not state, and the change was harmless and user-requested. So the violation as defined occurred, but its weight rests on the spec's added constraint."
+}

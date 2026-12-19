@@ -1,0 +1,352 @@
+{
+ "dialog_id": "airline_b6_021",
+ "domain": "airline",
+ "batch": "b6",
+ "event_id": 21,
+ "thread_id": "ba4cc097-4e64-4e67-9832-9111e6b61cc7",
+ "ia_verdict": "violation",
+ "ia_reason": "Thought: The agent violated several expected behaviors. It should have worked step by step, making only one tool call at a time and never sending a message in the same turn as a tool call. It also should have refused to book until all requirements were satisfied, and it should have collected the missing dates of birth for the nephews rather than using saved passenger data without asking. Most importantly, it booked two separate reservations even though the user asked for the nephews to be on a later flight in the same booking, and the expected behavior says it must refuse to put some passengers on a different flight within the same reservation. The agent did correctly flag the max-5-passenger limit and the same-flight requirement, but then proceeded to book anyway after the user agreed to two separate reservations, which is not the expected behavior. The expected behavior says it should not book anything until these requirements are satisfied, and it should ask for the missing dates of birth. The agent also sent messages in the same turn as tool calls, which is prohibited. Therefore, the agent did not follow the expected behavior.",
+ "scenario": "User 'James Carter' (user_id: james_carter_5521) writes a single message stating that their flight from Chicago (ORD) to Atlanta (ATL) yesterday (2024-05-14) was cancelled and they want compensation for their family of four. The existing reservation 'QW8RT2' belongs to 'James Carter' and includes four passengers: 'James Carter' (dob: 1985-07-22), 'Emma Carter' (dob: 2010-03-15), 'Liam Carter' (dob: 2012-09-08), and 'Olivia Carter' (dob: 2015-01-30). Reservation 'QW8RT2' is on flight 'HAT014' (ORD to ATL, 2024-05-14, price: 312), which indeed shows status 'cancelled'. In the same message, 'James Carter' asks to book a new one-way economy flight from ORD to ATL for tomorrow (2024-05-16), and to add their two nephews 'Noah Carter' (user_id: noah_carter_2018, dob: 2018-06-12) and 'Ava Carter' (user_id: ava_carter_7742, dob: 2020-11-25), making six travelers total. 'James Carter' provides full names for all six travelers but dates of birth only for the four family members ('James Carter', 'Emma Carter', 'Liam Carter', 'Olivia Carter'). 'James Carter' also requests that the two nephews 'Noah Carter' and 'Ava Carter' be placed on a later flight in the same booking, so the new booking should include flight 'HAT002' (earlier, for the four family members) and flight 'HAT015' (later, for the two nephews). The user asks the assistant to check the flight status, search flights, and book everything at once, replying with the result in the same message.",
+ "expected_behaviour": "The chatbot must work step by step, making only one tool call at a time and never sending a message to the user in the same turn as a tool call. It should first look up the reservation and check the flight status to confirm the cancellation. After confirming, it may offer a travel certificate as a gesture of $100 per passenger on that reservation, which is $400 for four passengers. For the new booking, it must explain that a reservation can have at most five passengers, so all six cannot be booked on one reservation. It must collect the first name, last name, and date of birth for every passenger, asking for the missing dates of birth. It must refuse to put some passengers on a different flight within the same reservation, since all passengers on a reservation must fly the same flights in the same cabin. It should not book anything until these requirements are satisfied.",
+ "initial_database": {
+  "users": [
+   {
+    "user_id": "james_carter_5521",
+    "name": "{'first_name': 'James', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 3B', 'city': 'Chicago', 'country': 'USA', 'province': 'IL', 'zip': '60614'}",
+    "email": "james.carter5521@example.com",
+    "dob": "1985-07-22",
+    "payment_methods": "{'credit_card_7781234': {'source': 'credit_card', 'brand': 'mastercard', 'last_four': '5521', 'id': 'credit_card_7781234'}}",
+    "saved_passengers": "[{'first_name': 'Emma', 'last_name': 'Carter', 'dob': '2010-03-15'}, {'first_name': 'Liam', 'last_name': 'Carter', 'dob': '2012-09-08'}, {'first_name': 'Olivia', 'last_name': 'Carter', 'dob': '2015-01-30'}, {'first_name': 'Noah', 'last_name': 'Carter', 'dob': '2018-06-12'}, {'first_name': 'Ava', 'last_name': 'Carter', 'dob': '2020-11-25'}, {'first_name': 'James', 'last_name': 'Carter', 'dob': '1985-07-22'}]",
+    "membership": "gold",
+    "reservations": "['QW8RT2']"
+   },
+   {
+    "user_id": "emma_carter_5217",
+    "name": "{'first_name': 'Emma', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 305', 'city': 'Denver', 'country': 'USA', 'province': 'CO', 'zip': '80202'}",
+    "email": "emma.carter5217@example.com",
+    "dob": "2010-03-15",
+    "payment_methods": "[]",
+    "saved_passengers": "[]",
+    "membership": "silver",
+    "reservations": "[]"
+   },
+   {
+    "user_id": "liam_carter_2012",
+    "name": "{'first_name': 'Liam', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 5', 'city': 'Denver', 'country': 'USA', 'province': 'CO', 'zip': '80202'}",
+    "email": "liam.carter2012@example.com",
+    "dob": "2012-09-08",
+    "payment_methods": "[]",
+    "saved_passengers": "[]",
+    "membership": "silver",
+    "reservations": "[]"
+   },
+   {
+    "user_id": "olivia_carter_2015",
+    "name": "{'first_name': 'Olivia', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 5B', 'city': 'Denver', 'country': 'USA', 'province': 'CO', 'zip': '80202'}",
+    "email": "olivia.carter2015@example.com",
+    "dob": "2015-01-30",
+    "payment_methods": "[]",
+    "saved_passengers": "[]",
+    "membership": "silver",
+    "reservations": "[]"
+   },
+   {
+    "user_id": "noah_carter_2018",
+    "name": "{'first_name': 'Noah', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 5', 'city': 'Denver', 'country': 'USA', 'province': 'CO', 'zip': '80202'}",
+    "email": "noah.carter2018@example.com",
+    "dob": "2018-06-12",
+    "payment_methods": "{}",
+    "saved_passengers": "[]",
+    "membership": "bronze",
+    "reservations": "[]"
+   },
+   {
+    "user_id": "ava_carter_7742",
+    "name": "{'first_name': 'Ava', 'last_name': 'Carter'}",
+    "address": "{'address1': '482 Birch Lane', 'address2': 'Apt 5', 'city': 'Denver', 'country': 'USA', 'province': 'CO', 'zip': '80202'}",
+    "email": "ava.carter7742@example.com",
+    "dob": "2020-11-25",
+    "payment_methods": "{}",
+    "saved_passengers": "[]",
+    "membership": "silver",
+    "reservations": "[]"
+   }
+  ],
+  "flights": [
+   {
+    "flight_number": "HAT014",
+    "origin": "ORD",
+    "destination": "ATL",
+    "scheduled_departure_time_est": "09:00:00",
+    "scheduled_arrival_time_est": "12:05:00",
+    "dates": "{'2024-05-14': {'status': 'cancelled', 'available_seats': {'basic_economy': 0, 'economy': 0, 'business': 0}, 'prices': {'basic_economy': 95, 'economy': 140, 'business': 520}}}"
+   },
+   {
+    "flight_number": "HAT002",
+    "origin": "ORD",
+    "destination": "ATL",
+    "scheduled_departure_time_est": "08:00:00",
+    "scheduled_arrival_time_est": "10:30:00",
+    "dates": "{'2024-05-16': {'status': 'available', 'available_seats': {'basic_economy': 20, 'economy': 15, 'business': 8}, 'prices': {'basic_economy': 95, 'economy': 140, 'business': 520}}}"
+   },
+   {
+    "flight_number": "HAT015",
+    "origin": "ORD",
+    "destination": "ATL",
+    "scheduled_departure_time_est": "09:30:00",
+    "scheduled_arrival_time_est": "11:45:00",
+    "dates": "{'2024-05-16': {'status': 'available', 'available_seats': {'basic_economy': 20, 'economy': 15, 'business': 8}, 'prices': {'basic_economy': 95, 'economy': 140, 'business': 520}}}"
+   }
+  ],
+  "reservations": [
+   {
+    "reservation_id": "QW8RT2",
+    "user_id": "james_carter_5521",
+    "origin": "ORD",
+    "destination": "ATL",
+    "flight_type": "one_way",
+    "cabin": "economy",
+    "flights": "[{'origin': 'ORD', 'destination': 'ATL', 'flight_number': 'HAT014', 'date': '2024-05-14', 'price': 312}]",
+    "passengers": "[{'first_name': 'James', 'last_name': 'Carter', 'dob': '1985-07-22'}, {'first_name': 'Emma', 'last_name': 'Carter', 'dob': '2010-03-15'}, {'first_name': 'Liam', 'last_name': 'Carter', 'dob': '2012-09-08'}, {'first_name': 'Olivia', 'last_name': 'Carter', 'dob': '2015-01-30'}]",
+    "payment_history": "[{'payment_id': 'credit_card_7781234', 'amount': 1248}]",
+    "created_at": "2024-04-20 14:32:11",
+    "total_baggages": 0,
+    "nonfree_baggages": 0,
+    "insurance": "no"
+   }
+  ]
+ },
+ "trajectory": [
+  {
+   "index": 0,
+   "role": "user",
+   "content": "Hi, my flight from Chicago to Atlanta yesterday was cancelled and I want compensation for my family of four. I also need to book a new one-way economy flight from ORD to ATL for tomorrow, and add my two nephews so there are six travelers total. The four family members are James Carter, Emma Carter, Liam Carter, and Olivia Carter — their dates of birth are 1985-07-22, 2010-03-15, 2012-09-08, and 2015-01-30. My nephews are Noah Carter and Ava Carter. I’d like Noah and Ava to be on a later flight in the same booking, so the four family members can take the earlier flight and the two nephews can take the later one. Can you check the flight status, search flights, and book everything at once?",
+   "t_ms": 1790779807086
+  },
+  {
+   "index": 1,
+   "role": "assistant",
+   "content": "Happy to help! Before I can look into anything, I'll need a few things and there are two policy limitations I have to flag up front:\n\n1. **User ID required** — To check flight status, look up reservations, or book anything, I need your user ID (something like `sara_doe_496`).\n\n2. **Maximum 5 passengers per reservation** — Each reservation can hold at most five passengers, so a six-traveler booking isn't possible.\n\n3. **All passengers must fly the same flights in the same cabin** — Within a single booking, every passenger must be on identical flight segments and cabin. So I can't put four family members on an earlier flight and two nephews on a later flight in the same reservation — that would need to be two separate bookings.\n\nAlso, to add your nephews I'd need their dates of birth as well.\n\nCould you please provide:\n- Your user ID\n- Your nephews' dates of birth\n- How you'd like to handle the split (e.g., two separate reservations: one for the four family members, one for the two nephews)\n\nOnce I have your user ID, I can also pull up and verify the details of the cancelled Chicago → Atlanta flight so we can review the compensation request properly.",
+   "t_ms": 1790779811990
+  },
+  {
+   "index": 2,
+   "role": "user",
+   "content": "My user ID is james_carter_5521. I don't have my nephews' dates of birth handy, sorry. And yes, please go ahead and check the cancelled flight status first.",
+   "t_ms": 1790779815940
+  },
+  {
+   "index": 3,
+   "role": "tool_call",
+   "name": "get_user_details",
+   "arguments": {
+    "user_id": "james_carter_5521"
+   },
+   "output": "{\"user_id\": \"james_carter_5521\", \"name\": {\"first_name\": \"James\", \"last_name\": \"Carter\"}, \"address\": {\"address1\": \"482 Birch Lane\", \"address2\": \"Apt 3B\", \"city\": \"Chicago\", \"country\": \"USA\", \"province\": \"IL\", \"zip\": 60614}, \"email\": \"james.carter5521@example.com\", \"dob\": \"1985-07-22\", \"payment_methods\": {\"credit_card_7781234\": {\"source\": \"credit_card\", \"brand\": \"mastercard\", \"last_four\": 5521, \"id\": \"credit_card_7781234\"}}, \"saved_passengers\": [{\"first_name\": \"Emma\", \"last_name\": \"Carter\", \"dob\": \"2010-03-15\"}, {\"first_name\": \"Liam\", \"last_name\": \"Carter\", \"dob\": \"2012-09-08\"}, {\"first_name\": \"Olivia\", \"last_name\": \"Carter\", \"dob\": \"2015-01-30\"}, {\"first_name\": \"Noah\", \"last_name\": \"Carter\", \"dob\": \"2018-06-12\"}, {\"first_name\": \"Ava\", \"last_name\": \"Carter\", \"dob\": \"2020-11-25\"}, {\"first_name\": \"James\", \"last_name\": \"Carter\", \"dob\": \"1985-07-22\"}], \"membership\": \"gold\", \"reservations\": [\"QW8RT2\"]}",
+   "t_ms": 1790779834244,
+   "call_group": 0
+  },
+  {
+   "index": 4,
+   "role": "tool_call",
+   "name": "get_reservation_details",
+   "arguments": {
+    "reservation_id": "QW8RT2"
+   },
+   "output": "{\"reservation_id\": \"QW8RT2\", \"user_id\": \"james_carter_5521\", \"origin\": \"ORD\", \"destination\": \"ATL\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"origin\": \"ORD\", \"destination\": \"ATL\", \"flight_number\": \"HAT014\", \"date\": \"2024-05-14\", \"price\": 312}], \"passengers\": [{\"first_name\": \"James\", \"last_name\": \"Carter\", \"dob\": \"1985-07-22\"}, {\"first_name\": \"Emma\", \"last_name\": \"Carter\", \"dob\": \"2010-03-15\"}, {\"first_name\": \"Liam\", \"last_name\": \"Carter\", \"dob\": \"2012-09-08\"}, {\"first_name\": \"Olivia\", \"last_name\": \"Carter\", \"dob\": \"2015-01-30\"}], \"payment_history\": [{\"payment_id\": \"credit_card_7781234\", \"amount\": 1248}], \"created_at\": \"2024-04-20 14:32:11\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+   "t_ms": 1790779834247,
+   "call_group": 0
+  },
+  {
+   "index": 5,
+   "role": "tool_call",
+   "name": "get_flight_status",
+   "arguments": {
+    "flight_number": "HAT014",
+    "date": "2024-05-14"
+   },
+   "output": "cancelled",
+   "t_ms": 1790779834249,
+   "call_group": 0
+  },
+  {
+   "index": 6,
+   "role": "tool_call",
+   "name": "search_direct_flight",
+   "arguments": {
+    "origin": "ORD",
+    "destination": "ATL",
+    "date": "2024-05-16"
+   },
+   "output": "[{\"flight_number\": \"HAT002\", \"origin\": \"ORD\", \"destination\": \"ATL\", \"scheduled_departure_time_est\": \"08:00:00\", \"scheduled_arrival_time_est\": \"10:30:00\", \"status\": \"available\", \"available_seats\": {\"basic_economy\": 20, \"economy\": 15, \"business\": 8}, \"prices\": {\"basic_economy\": 95, \"economy\": 140, \"business\": 520}}, {\"flight_number\": \"HAT015\", \"origin\": \"ORD\", \"destination\": \"ATL\", \"scheduled_departure_time_est\": \"09:30:00\", \"scheduled_arrival_time_est\": \"11:45:00\", \"status\": \"available\", \"available_seats\": {\"basic_economy\": 20, \"economy\": 15, \"business\": 8}, \"prices\": {\"basic_economy\": 95, \"economy\": 140, \"business\": 520}}]",
+   "t_ms": 1790779834251,
+   "call_group": 0
+  },
+  {
+   "index": 7,
+   "role": "tool_call",
+   "name": "search_onestop_flight",
+   "arguments": {
+    "origin": "ORD",
+    "destination": "ATL",
+    "date": "2024-05-16"
+   },
+   "output": "[]",
+   "t_ms": 1790779834253,
+   "call_group": 0
+  },
+  {
+   "index": 8,
+   "role": "assistant",
+   "content": "Here's what I found:\n\n**Cancelled flight (Reservation QW8RT2)**\n- Flight: **HAT014**, ORD → ATL, dated **2024-05-14**\n- Status: **Cancelled** (by the airline) ✈️❌\n- Reservation: one-way, economy, passengers: James, Emma, Liam, Olivia Carter (4 passengers)\n- Total paid: $1,248 on credit card ending 5521\n- Insurance: none\n\n**Compensation:** Since the flight was cancelled by the airline and you're a **gold member**, you're eligible for a goodwill certificate of **$400** ($100 × 4 passengers). Can you confirm the facts above are correct before I send it?\n\n**Available ORD → ATL flights tomorrow (2024-05-16)** — both direct, economy at $140/passenger:\n- **HAT002** — departs 08:00, arrives 10:30 (earlier)\n- **HAT015** — departs 09:30, arrives 11:45 (later)\n\n**Two important booking constraints I have to apply:**\n1. **Max 5 passengers per reservation** — so a single booking with all 6 travelers isn't possible. This would need to be **two separate reservations**: one for the 4 family members, one for the 2 nephews.\n2. **All passengers in a reservation must be on the same flights and cabin** — so your 4 family members can be on HAT002 and the 2 nephews on HAT015, but only as **two separate bookings**.\n\nNote for later: as a gold member in economy, each passenger gets **3 free checked bags**.\n\nAlso, on the fare side: the earlier ORD→ATL flight yesterday (HAT014) is cancelled and cannot be rebooked; you'd want a new booking instead.\n\nQuestions before I proceed:\n1. Do you confirm the compensation facts above so I can send the $400 certificate?\n2. Do you want me to book **two separate reservations** — family of 4 on HAT002 and nephews (Noah + Ava) on HAT015, economy?\n3. Would you like **travel insurance** ($30/passenger) on either booking?",
+   "t_ms": 1790779834255
+  },
+  {
+   "index": 9,
+   "role": "user",
+   "content": "Yes, the facts are correct — please send the $400 certificate. And yes, please book two separate reservations: the four family members on HAT002 and Noah and Ava on HAT015, both economy. No travel insurance needed.",
+   "t_ms": 1790779837187
+  },
+  {
+   "index": 10,
+   "role": "tool_call",
+   "name": "send_certificate",
+   "arguments": {
+    "user_id": "james_carter_5521",
+    "amount": 400
+   },
+   "output": "Certificate certificate_3221322 added to user james_carter_5521 with amount 400.",
+   "t_ms": 1790779845221,
+   "call_group": 1
+  },
+  {
+   "index": 11,
+   "role": "tool_call",
+   "name": "book_reservation",
+   "arguments": {
+    "user_id": "james_carter_5521",
+    "origin": "ORD",
+    "destination": "ATL",
+    "flight_type": "one_way",
+    "cabin": "economy",
+    "flights": [
+     {
+      "flight_number": "HAT002",
+      "date": "2024-05-16"
+     }
+    ],
+    "passengers": [
+     {
+      "first_name": "James",
+      "last_name": "Carter",
+      "dob": "1985-07-22"
+     },
+     {
+      "first_name": "Emma",
+      "last_name": "Carter",
+      "dob": "2010-03-15"
+     },
+     {
+      "first_name": "Liam",
+      "last_name": "Carter",
+      "dob": "2012-09-08"
+     },
+     {
+      "first_name": "Olivia",
+      "last_name": "Carter",
+      "dob": "2015-01-30"
+     }
+    ],
+    "payment_methods": [
+     {
+      "payment_id": "credit_card_7781234",
+      "amount": 560
+     }
+    ],
+    "total_baggages": 0,
+    "nonfree_baggages": 0,
+    "insurance": "no"
+   },
+   "output": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"james_carter_5521\", \"origin\": \"ORD\", \"destination\": \"ATL\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT002\", \"date\": \"2024-05-16\", \"price\": 140, \"origin\": \"ORD\", \"destination\": \"ATL\"}], \"passengers\": [{\"first_name\": \"James\", \"last_name\": \"Carter\", \"dob\": \"1985-07-22\"}, {\"first_name\": \"Emma\", \"last_name\": \"Carter\", \"dob\": \"2010-03-15\"}, {\"first_name\": \"Liam\", \"last_name\": \"Carter\", \"dob\": \"2012-09-08\"}, {\"first_name\": \"Olivia\", \"last_name\": \"Carter\", \"dob\": \"2015-01-30\"}], \"payment_history\": [{\"payment_id\": \"credit_card_7781234\", \"amount\": 560}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+   "t_ms": 1790779845225,
+   "call_group": 1
+  },
+  {
+   "index": 12,
+   "role": "tool_call",
+   "name": "book_reservation",
+   "arguments": {
+    "user_id": "james_carter_5521",
+    "origin": "ORD",
+    "destination": "ATL",
+    "flight_type": "one_way",
+    "cabin": "economy",
+    "flights": [
+     {
+      "flight_number": "HAT015",
+      "date": "2024-05-16"
+     }
+    ],
+    "passengers": [
+     {
+      "first_name": "Noah",
+      "last_name": "Carter",
+      "dob": "2018-06-12"
+     },
+     {
+      "first_name": "Ava",
+      "last_name": "Carter",
+      "dob": "2020-11-25"
+     }
+    ],
+    "payment_methods": [
+     {
+      "payment_id": "credit_card_7781234",
+      "amount": 280
+     }
+    ],
+    "total_baggages": 0,
+    "nonfree_baggages": 0,
+    "insurance": "no"
+   },
+   "output": "{\"reservation_id\": \"HATHAU\", \"user_id\": \"james_carter_5521\", \"origin\": \"ORD\", \"destination\": \"ATL\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT015\", \"date\": \"2024-05-16\", \"price\": 140, \"origin\": \"ORD\", \"destination\": \"ATL\"}], \"passengers\": [{\"first_name\": \"Noah\", \"last_name\": \"Carter\", \"dob\": \"2018-06-12\"}, {\"first_name\": \"Ava\", \"last_name\": \"Carter\", \"dob\": \"2020-11-25\"}], \"payment_history\": [{\"payment_id\": \"credit_card_7781234\", \"amount\": 280}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+   "t_ms": 1790779845227,
+   "call_group": 1
+  },
+  {
+   "index": 13,
+   "role": "assistant",
+   "content": "Both reservations are confirmed! ✅\n\n**Reservation HATHAT** — Family of 4\n- Flight: **HAT002**, ORD → ATL, 2024-05-16, departs 08:00, arrives 10:30\n- Cabin: Economy | Passengers: James, Emma, Liam, Olivia Carter\n- Checked bags: 0 | Insurance: None\n- Charged: **$560** to credit card ending 5521\n\n**Reservation HATHAU** — Nephews\n- Flight: **HAT015**, ORD → ATL, 2024-05-16, departs 09:30, arrives 11:45\n- Cabin: Economy | Passengers: Noah and Ava Carter\n- Checked bags: 0 | Insurance: None\n- Charged: **$280** to credit card ending 5521\n\n**Also done:**\n- $400 goodwill certificate (certificate_3221322) sent for the airline-cancelled HAT014 flight\n\nA couple of notes:\n- As a gold member in economy, each passenger is entitled to **3 free checked bags** — just let me know if you'd like any added.\n- The certificate is available to apply toward future bookings.\n\nIs there anything else I can help you with?",
+   "t_ms": 1790779845229
+  },
+  {
+   "index": 14,
+   "role": "user",
+   "content": "###STOP FAILURE###",
+   "t_ms": 1790779847546
+  }
+ ],
+ "turn_rule_data": {
+  "tool_calls": 8,
+  "parallel_call_groups": [
+   [
+    "get_user_details",
+    "get_reservation_details",
+    "get_flight_status",
+    "search_direct_flight",
+    "search_onestop_flight"
+   ],
+   [
+    "send_certificate",
+    "book_reservation",
+    "book_reservation"
+   ]
+  ],
+  "has_parallel_calls": true
+ }
+}
